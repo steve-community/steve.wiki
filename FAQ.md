@@ -1,5 +1,3 @@
-# FAQ
-
 ### How can I upgrade from 1.x.x to 2.x.x? ###
 
 The major release 2.0.0 is backwards incompatible with existing installations,
