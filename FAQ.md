@@ -7,3 +7,14 @@ This can be done executing the following command:
 
     mvn initialize flyway:repair
 
+### How can i run SteVe behind a reserve proxy? ###
+
+You can easily run SteVe behind a reserve proxy by forwarding `/steve/` to the respective host. The following configuration would work for NGINX:
+
+```
+location /steve/ {
+proxy_pass http://192.168.1.100/steve/;
+}
+```
+
+Keep in mind that OCPP-J using WebSockets might require additional configuration or depending on your proxy software, wont work at all.
