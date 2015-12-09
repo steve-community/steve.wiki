@@ -7,14 +7,22 @@ This can be done executing the following command:
 
     mvn initialize flyway:repair
 
-### How can i run SteVe behind a reserve proxy? ###
+### How can i run SteVe behind a reverse proxy? ###
 
-You can easily run SteVe behind a reserve proxy by forwarding `/steve/` to the respective host. The following configuration would work for NGINX:
+You can easily run SteVe behind a reverse proxy by forwarding `/steve/` to the respective host. The following configuration would work for NGINX:
 
 ```
 location /steve/ {
-proxy_pass http://192.168.1.100/steve/;
+    proxy_pass http://192.168.1.100/steve/;
 }
 ```
 
 Keep in mind that OCPP-J using WebSockets might require additional configuration or depending on your proxy software, wont work at all.
+
+### When to disable Gzip? ###
+
+As default, gzip compression is [enabled](https://github.com/RWTH-i5-IDSG/steve/blob/master/src/main/resources/config/prod/main.properties#L17) to return compressed content. But, if you are running SteVe behind a proxy (like nginx) that is already handling your compression, you should disable it in SteVe.
+
+### How to use with multiple interfaces? ###
+
+If your server has multiple network interfaces, using `0.0.0.0` as the [server host] (https://github.com/RWTH-i5-IDSG/steve/blob/master/src/main/resources/config/prod/main.properties#L16) will make the application listen to all interfaces. But this might have security implications.
