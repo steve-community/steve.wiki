@@ -7,8 +7,8 @@ You can change the log file configuration defined in [log4j2.xml](https://github
 
 ### Gzip compression ###
 
-As default, gzip is [enabled](https://github.com/RWTH-i5-IDSG/steve/blob/master/src/main/resources/config/prod/main.properties#L17) to return compressed content. But, if you are running SteVe behind a proxy (like NGINX) that is already handling your compression, you should disable it in SteVe.
+As default, gzip is [enabled](https://github.com/RWTH-i5-IDSG/steve/blob/master/src/main/resources/config/prod/main.properties#L23) to return compressed content. But, if you are running SteVe behind a proxy (like NGINX) that is already handling your compression, you should disable it in SteVe.
 
 ### Multiple interfaces ###
 
-If your server has multiple network interfaces, using `0.0.0.0` as the [server host] (https://github.com/RWTH-i5-IDSG/steve/blob/master/src/main/resources/config/prod/main.properties#L16) will make the application listen to all interfaces. But this might have security implications.
+If your server has multiple network interfaces, using `0.0.0.0` as the [server host] (https://github.com/RWTH-i5-IDSG/steve/blob/master/src/main/resources/config/prod/main.properties#L22) will make the application listen to all interfaces. But this might have security implications.
