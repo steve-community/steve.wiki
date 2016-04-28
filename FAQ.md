@@ -13,8 +13,17 @@ You can easily run SteVe behind a reverse proxy by forwarding `/steve/` to the r
 
 ```
 location /steve/ {
-    proxy_pass http://192.168.1.100/steve/;
+    proxy_pass http://192.168.1.100:8080/steve/;
 }
 ```
 
-Keep in mind that OCPP-J using WebSockets might require additional configuration or depending on your proxy software, wont work at all.
+Keep in mind that OCPP-J using WebSockets might require additional configuration or depending on your proxy software, wont work at all. For NGINX the configuration could look like this:
+
+```
+location /steve/websocket/CentralSystemService {
+    proxy_pass http://192.168.1.100:8080/steve/websocket/CentralSystemService;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+}
+```
