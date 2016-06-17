@@ -30,3 +30,15 @@ location /steve/websocket/CentralSystemService {
     proxy_read_timeout 1d;
 }
 ```
+
+### How can i backup / transfer the SteVe Database ###
+
+To backup the SteVe database you can use the standard MySQL tools, like e.g. `mysqldump` just keep in mind that SteVe uses stored procedures which are, by default, not dumped by `mysqldump`. For that you can use the following command:
+```
+# mysqldump --opt --routines -usteve -p stevedb >steve-dump.sql
+```
+This will dump the complete SteVe database into the file `steve-dump.sql`. To restore it on a different machine, create the steve user and database as in the installation manual and restore the dump using:
+```
+# mysql -usteve -p stevedb <steve-dump.sql
+```
+
