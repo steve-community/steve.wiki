@@ -42,3 +42,4 @@ This will dump the complete SteVe database into the file `steve-dump.sql`. To re
 # mysql -usteve -p stevedb <steve-dump.sql
 ```
 
+Missing stored procedures will result in Jooq not generating the `jooq.steve.db.routines` package which results in a maven build error.
