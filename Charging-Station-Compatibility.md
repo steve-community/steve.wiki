@@ -1,7 +1,7 @@
 This list keeps track of which charging stations work (and which dont) with SteVe. 
 
 
-| Charging Station Manufracturer | Model    | Firmware | SteVe | OCPP     | Status  |
+| Charging Station Manufacturer  | Model    | Firmware | SteVe | OCPP     | Status  |
 |--------------------------------|----------|----------|-------|----------|---------|
 | EBG ComplEo                    | HEADd 41 |        ? | 2.0.6 | ocpp1.2S | working |
 
