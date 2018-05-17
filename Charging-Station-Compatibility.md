@@ -4,7 +4,7 @@ This list keeps track of which charging stations work (and which dont) with SteV
 | Charging Station Manufacturer  | Model    | Firmware | SteVe | OCPP     | Status  |
 |--------------------------------|----------|----------|-------|----------|---------|
 | EBG ComplEo                    | HEADd 41 |        ? | 2.0.6 | ocpp1.2S | working |
-
+| Delta Electronics | EVMU3015MWS |v04.04.30.03|3.0.1 @bad5736 | ocpp1.6J | working (partially tested)|
 
 
 If you tested SteVe with a charging station not in this list, please add the result or contact us so we can do it.
