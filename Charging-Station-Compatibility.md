@@ -7,6 +7,7 @@ This list keeps track of which charging stations work (and which dont) with SteV
 | Delta Electronics | "AC Mini" EVMU3015MWS |v04.04.30.03|3.0.1 @bad5736 | ocpp1.6J | working (partially tested)|
 |Keba | KeContact P30 x-series Master with Slave | V3.09.14 | 3.0.2 on Raspberry Pi3+ | ocpp1.5 | fully working |
 | Alfen | ICU Eve Mini with card reader | 3.4.0-2990 | 3.0.2 on Raspberry Pi3+ | occp1.6J | working (partially tested) |
+| NewMotion | [docile-charge-point](https://github.com/NewMotion/docile-charge-point) | 0.3.0 | 668c470 | ocpp1.6J | working |
 
 If you tested SteVe with a charging station not in this list, please add the result or contact us so we can do it.
 We need the following details:
