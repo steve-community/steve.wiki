@@ -9,7 +9,7 @@ This list keeps track of which charging stations work (and which dont) with SteV
 | Alfen | ICU Eve Mini with card reader | 3.4.0-2990 | 3.0.2 on Raspberry Pi3+ | occp1.6J | working (partially tested) |
 | NewMotion | [docile-charge-point](https://github.com/NewMotion/docile-charge-point) | 0.3.0 | 668c470 | ocpp1.6J | working |
 | ENSTO | Chago EVF200 | 4.21-3390 | 3.0.2 raspberry 3+ | OCPP1.6J | working(partially tested|
-
+| TRITIUM | Veefil-RT | v2.1.7 | 3.2.0 | OCPP1.6J | working |
 If you tested SteVe with a charging station not in this list, please add the result or contact us so we can do it.
 We need the following details:
 Charging station manufacturer, charging station model, charging station firmware version (if known), SteVe version, OCPP version used (e.g. OCPP1.5S), status (fully working, partially working, not working)
