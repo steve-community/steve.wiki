@@ -43,3 +43,41 @@ This will dump the complete SteVe database into the file `steve-dump.sql`. To re
 ```
 
 Missing stored procedures will result in Jooq not generating the `jooq.steve.db.routines` package which results in a maven build error.
+
+### Database Migration fails on MariaDB due to missing SUPER privilege  ###
+
+If you encounter the following error: 
+
+```
+[INFO] --- flyway-maven-plugin:5.2.4:migrate (default) @ steve ---
+[INFO] Flyway Community Edition 5.2.4 by Boxfuse
+[INFO] Database: jdbc:mysql://storage.delphinet:3306/stevedb (MySQL 5.5)
+[INFO] Successfully validated 31 migrations (execution time 00:00.219s)
+[INFO] Creating Schema History table: `stevedb`.`schema_version`
+[INFO] Current version of schema `stevedb`: << Empty Schema >>
+[WARNING] outOfOrder mode is active. Migration of schema `stevedb` may not be reproducible.
+[INFO] Migrating schema `stevedb` to version 0.6.6 - inital
+[WARNING] DB: You do not have the SUPER privilege and binary logging is enabled (you *might* want to use the less safe log_bin_trust_function_creators variable) (SQL State: HY000 - Error Code: 1419)
+[ERROR] Migration of schema `stevedb` to version 0.6.6 - inital failed! Please restore backups and roll back database and code!
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time: 5.053 s
+[INFO] Finished at: 2019-07-11T16:44:22+02:00
+[INFO] Final Memory: 22M/58M
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.flywaydb:flyway-maven-plugin:5.2.4:migrate (default) on project steve: org.flywaydb.core.internal.command.DbMigrate$FlywayMigrateException: 
+[ERROR] Migration V0_6_6__inital.sql failed
+[ERROR] -----------------------------------
+[ERROR] SQL State  : HY000
+[ERROR] Error Code : 1419
+[ERROR] Message    : You do not have the SUPER privilege and binary logging is enabled (you *might* want to use the less safe log_bin_trust_function_creators variable)
+[ERROR] Location   : /usr/local/src/steve-steve-3.3.0/src/main/resources/db/migration/V0_6_6__inital.sql (/usr/local/src/steve-steve-3.3.0/src/main/resources/db/migration/V0_6_6__inital.sql)
+[ERROR] Line       : 111
+[ERROR] Statement  : CREATE TRIGGER `transaction_AINS` AFTER INSERT ON transaction FOR EACH ROW
+[ERROR]   UPDATE user SET user.inTransaction=1 WHERE user.idTag=NEW.idTag
+```
+
+You can either 
+* disable the binary log by removing `log-bin` from `my.cnf` (suggested if you don't need replication) OR 
+* grant the super privilege to the steve  user by: `GRANT SUPER ON *.* TO 'steve'@'localhost' IDENTIFIED BY 'changeme';`
