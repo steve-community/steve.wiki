@@ -81,3 +81,5 @@ If you encounter the following error:
 You can either 
 * disable the binary log by removing `log-bin` from `my.cnf` (suggested if you don't need replication) OR 
 * grant the super privilege to the steve  user by: `GRANT SUPER ON *.* TO 'steve'@'localhost' IDENTIFIED BY 'changeme';`
+
+To fix the broken database state after the failed migration it's easiest to drop the database and create it again.
