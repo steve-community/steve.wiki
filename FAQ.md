@@ -51,7 +51,7 @@ If you encounter the following error:
 ```
 [INFO] --- flyway-maven-plugin:5.2.4:migrate (default) @ steve ---
 [INFO] Flyway Community Edition 5.2.4 by Boxfuse
-[INFO] Database: jdbc:mysql://storage.delphinet:3306/stevedb (MySQL 5.5)
+[INFO] Database: jdbc:mysql://localhost:3306/stevedb (MySQL 5.5)
 [INFO] Successfully validated 31 migrations (execution time 00:00.219s)
 [INFO] Creating Schema History table: `stevedb`.`schema_version`
 [INFO] Current version of schema `stevedb`: << Empty Schema >>
