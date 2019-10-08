@@ -1,16 +1,3 @@
-
-### Android APP x Steve SOAP Requests ###
-
-I am testing an ocpp 1.6s charging station. With soap implementation.
-I was able to send the RemoteStartTransaction and RemoteStopTransaction commands through Steve successfully.
-But now I need to send the command from an andrioid application.
-What is the best way to do this?
-Is it possible to send a command to Steve and it sends the command to the station?
-Or send the soap command directly to the station?
-
-
-
-
 ### How can I upgrade from 1.x.x to 2.x.x? ###
 
 The major release 2.0.0 is backwards incompatible with existing installations,
