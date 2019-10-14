@@ -5,10 +5,10 @@ This list keeps track of which charging stations work (and which dont) with SteV
 |--------------------------------|----------|----------|-------|----------|---------|
 | EBG ComplEo                    | HEADd 41 |        ? | 2.0.6 | ocpp1.2S | working |
 | Delta Electronics | "AC Mini" EVMU3015MWS |v04.04.30.03|3.0.1 @bad5736 | ocpp1.6J | working (partially tested)|
-|Keba | KeContact P30 x-series Master with Slave | V3.09.14 | 3.0.2 on Raspberry Pi3+ | ocpp1.5 | fully working |
-| Alfen | ICU Eve Mini with card reader | 3.4.0-2990 | 3.0.2 on Raspberry Pi3+ | occp1.6J | working (partially tested) |
+|Keba | KeContact P30 x-series Master with Slave | V3.09.14 | 3.0.2 | ocpp1.5 | fully working |
+| Alfen | ICU Eve Mini with card reader | 3.4.0-2990 | 3.0.2 | occp1.6J | working (partially tested) |
 | NewMotion | [docile-charge-point](https://github.com/NewMotion/docile-charge-point) | 0.3.0 | 668c470 | ocpp1.6J | working |
-| ENSTO | Chago EVF200 | 4.21-3390 | 3.0.2 raspberry 3+ | OCPP1.6J | working(partially tested|
+| ENSTO | Chago EVF200 | 4.21-3390 | 3.0.2 | OCPP1.6J | working(partially tested|
 | TRITIUM | Veefil-RT | v2.1.7 | 3.2.0 | OCPP1.6J | working |
 | SETEC Power | SET450-40B and SET450-100Y | v2.05 | 3.2.0 | ocpp1.5s | Fully working |
 
