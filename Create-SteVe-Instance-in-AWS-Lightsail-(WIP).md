@@ -45,6 +45,7 @@ Plan Standard / smallest
 > cd steve
 
 > vi src/main/resources/config/prod/main.properties
+
 configure db.* to according what is shown under databases
 server.host = 0.0.0.0
 
