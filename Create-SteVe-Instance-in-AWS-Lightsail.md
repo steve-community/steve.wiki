@@ -2,8 +2,10 @@
 
 ## Prepare AWS
 
-1. Log into AWS, 
+1. Log into AWS Dashboard
 AWS Services -> Lightsail
+
+
 
 2. Create Instance,
 Platform Linux/Unix,
@@ -11,50 +13,62 @@ OS Only Ubuntu 18.04 LTS,
 Upload public key,
 select smallest plan
 
+![lightsail-1-create-instance](https://github.com/RWTH-i5-IDSG/steve/raw/master/website/screenshots/lightsail-1-create-instance.PNG)
+
+
 3. Create Static IP address,
 Attach to Instance
 
+![lightsail-2-static-ip](https://github.com/RWTH-i5-IDSG/steve/raw/master/website/screenshots/lightsail-2-static-ip.PNG)
+
 4. Click on Instance -> Networking,
 Under Firewall Select + Add Another TCP 8080
+
+![lightsail-3-firewall](https://github.com/RWTH-i5-IDSG/steve/raw/master/website/screenshots/lightsail-3-firewall.PNG)
 
 5. Create Database,
 Pick MySQL 5.7.26,
 You can leave Username and Password to default,
 Plan Standard / smallest
 
-6. wait for everything to be started
+![lightsail-4-create-database](https://github.com/RWTH-i5-IDSG/steve/raw/master/website/screenshots/lightsail-4-create-database.PNG)
+
+6. Wait for the database to start and copy database credentials (endpoint, username and password)
+
+![lightsail-5-check-database-status](https://github.com/RWTH-i5-IDSG/steve/raw/master/website/screenshots/lightsail-5-check-database-status.PNG)
+
+
+
+
+***
 
 ## Configure VM
 
 1. Connect to instance via ssh using the public IP.
 
-2. Update everything and install required packages.
+![lightsail-6-connect-instance](https://github.com/RWTH-i5-IDSG/steve/raw/master/website/screenshots/lightsail-6-connect-instance.PNG)
 
-> sudo apt update && sudo apt -y upgrade
+2. Update everything: `sudo apt update && sudo apt -y upgrade`
 
-> sudo apt install maven mysql-client-core-5.7
+3. Install required packages: `sudo apt install maven mysql-client-core-5.7`
 
-3. Prepare Database (you can lookup the credentials in Lightsail -> Databases)
+4. Prepare Database (use the username, host and password from earlier):
 
-> mysql -usteve -hls-e98192e66a6XXXXXXXXXXXXXXXXXX.c0ftlmkcbxge.eu-central-1.rds.amazonaws.com -p
+`mysql -udbmasteruser -hls-e98192e66a6XXXXXXXXXXXXXXXXXX.c0ftlmkcbxge.eu-central-1.rds.amazonaws.com -p`
 
-> mysql> CREATE DATABASE stevedb CHARACTER SET utf8 COLLATE utf8_unicode_ci;
+`mysql> CREATE DATABASE stevedb CHARACTER SET utf8 COLLATE utf8_unicode_ci;`
 
-> mysql> quit
+`mysql> quit`
 
-4. Install SteVe
+5. Checkout SteVe: `git clone https://github.com/RWTH-i5-IDSG/steve.git; cd steve`
 
-> git clone https://github.com/RWTH-i5-IDSG/steve.git; cd steve
+6. Configure SteVe: `vi src/main/resources/config/prod/main.properties`
 
-> vi src/main/resources/config/prod/main.properties
+* configure `db.ip`, `db.user` and `db.password` accordingly
+* Bind SteVe to all interfaces by settting: `server.host = 0.0.0.0`
+* Use a strong password for `auth.password`
 
-configure db.* to according to lightsail credentials
+7. Build Steve (we need to enforce lower memory usage on the tiny instance): `MAVEN_OPTS="-Xmx100m" mvn package`
 
-`server.host = 0.0.0.0`
-
-Build and start SteVe
-
-> MAVEN_OPTS="-Xmx100m" mvn package
-
-> java -jar target/steve.jar
+8. Start it. I suggest running it inside screen or tmux: `java -jar target/steve.jar`
 
