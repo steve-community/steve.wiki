@@ -2,7 +2,7 @@
 
 ## Prepare AWS
 
-1. Log into AWS
+1. Log into AWS, 
 AWS Services -> Lightsail
 
 2. Create Instance,
@@ -31,12 +31,15 @@ Plan Standard / smallest
 2. Update everything and install required packages.
 
 > sudo apt update && sudo apt -y upgrade
+
 > sudo apt install maven mysql-client-core-5.7
 
 3. Prepare Database (you can lookup the credentials in Lightsail -> Databases)
 
 > mysql -usteve -hls-e98192e66a6XXXXXXXXXXXXXXXXXX.c0ftlmkcbxge.eu-central-1.rds.amazonaws.com -p
+
 > mysql> CREATE DATABASE stevedb CHARACTER SET utf8 COLLATE utf8_unicode_ci;
+
 > mysql> quit
 
 4. Install SteVe
@@ -46,9 +49,13 @@ Plan Standard / smallest
 
 > vi src/main/resources/config/prod/main.properties
 
-configure db.* to according what is shown under databases
-server.host = 0.0.0.0
+configure db.* to according to lightsail credentials
+
+`server.host = 0.0.0.0`
+
+Build and start SteVe
 
 > MAVEN_OPTS="-Xmx100m" mvn package
+
 > java -jar target/steve.jar
 
