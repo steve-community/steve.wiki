@@ -44,8 +44,7 @@ Plan Standard / smallest
 
 4. Install SteVe
 
-> git clone https://github.com/RWTH-i5-IDSG/steve.git
-> cd steve
+> git clone https://github.com/RWTH-i5-IDSG/steve.git; cd steve
 
 > vi src/main/resources/config/prod/main.properties
 
