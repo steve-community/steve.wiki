@@ -48,7 +48,7 @@ Plan Standard / smallest
 
 ![lightsail-6-connect-instance](https://github.com/RWTH-i5-IDSG/steve/raw/master/website/screenshots/lightsail-6-connect-instance.PNG)
 
-2. Update everything: `sudo apt update && sudo apt -y upgrade`
+2. Update everything: `sudo apt update && sudo apt -y upgrade` (don't override the configs)
 
 3. Install required packages: `sudo apt install maven mysql-client-core-5.7`
 
@@ -65,10 +65,10 @@ Plan Standard / smallest
 6. Configure SteVe: `vi src/main/resources/config/prod/main.properties`
 
 * configure `db.ip`, `db.user` and `db.password` accordingly
-* Bind SteVe to all interfaces by settting: `server.host = 0.0.0.0`
-* Use a strong password for `auth.password`
+* Bind SteVe to all interfaces by setting: `server.host = 0.0.0.0`
+* Use a *strong* password for `auth.password`
 
 7. Build Steve (we need to enforce lower memory usage on the tiny instance): `MAVEN_OPTS="-Xmx100m" mvn package`
 
 8. Start it. I suggest running it inside screen or tmux: `java -jar target/steve.jar`
-
+You'll be able to access SteVe via the Lightsail public IP.
