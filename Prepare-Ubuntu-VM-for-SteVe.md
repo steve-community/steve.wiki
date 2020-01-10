@@ -28,7 +28,7 @@ Next install MySQL Server, we suggested explicitly selecting version 5.7 as this
 
 `sudo apt -y install mysql-server-5.7`
 
-(optional) Configure and root set password for MySQL Server:
+(optional) Configure and set a root password for the MySQL server:
 
 `sudo mysql_secure_installation`
 
