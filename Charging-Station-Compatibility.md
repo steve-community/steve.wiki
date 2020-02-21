@@ -15,7 +15,7 @@ This list keeps track of which charging stations work (and which dont) with SteV
 |Alfen BV|----------|----------|3.4.1 | ocpp1.6J | working (partially tested) |
 |In-Tech|----------|----------|3.4.1 | ocpp1.6J | working (partially tested) |
 |DEKRA|Virtual Charger OCTT|OCA (Not Listed)|3.4.1 | ocpp1.6J | working (partially tested) |
-|SLS|----------|----------|3.4.1 | ocpp1.6J | working (partially tested) |
+|System Level Solution|----------|----------|3.4.1 | ocpp1.6J | working (partially tested) |
 |Mennekes|----------|----------|3.4.1 | ocpp1.6J | working (partially tested) |
 
 If you tested SteVe with a charging station not in this list, please add the result or contact us so we can do it.
