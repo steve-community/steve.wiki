@@ -18,7 +18,7 @@ This list keeps track of which charging stations work (and which dont) with SteV
 |System Level Solution|----------|----------|3.4.1 | ocpp1.6J | working (partially tested) |
 |Mennekes|----------|----------|3.4.1 | ocpp1.6J | working (partially tested) |
 |EVTEC|"&charge"-family|3.x|3.4.1 | ocpp1.5 ocpp1.6 | working (partially tested) |
-|Detas EVchargers|SIRIUS DC| V1.08.708 | OCPP1.6J | working (partially tested) |
+|Detas EVchargers|SIRIUS DC| V1.08.708|3.4.1 | OCPP1.6J | working (partially tested) |
 
 If you tested SteVe with a charging station not in this list, please add the result or contact us so we can do it.
 We need the following details:
