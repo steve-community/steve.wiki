@@ -64,7 +64,7 @@ Plan Standard / smallest
 
 6. Configure SteVe: `vi src/main/resources/config/prod/main.properties`
 
-* configure `db.ip`, `db.user` and `db.password` accordingly
+* configure `db.ip`, `db.user` and `db.password` to match your MySQL information, e.g. `ls-e98192e66a6XXXXXXXXXXXXXXXXXX.c0ftlmkcbxge.eu-central-1.rds.amazonaws.com` (MySQL endpoint) as `db.ip`, `dbmasteruser` as `db.user` and `db.password` as shown.
 * Bind SteVe to all interfaces by setting: `server.host = 0.0.0.0`
 * Use a *strong* password for `auth.password`
 
