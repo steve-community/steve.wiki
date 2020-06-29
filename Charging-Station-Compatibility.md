@@ -22,6 +22,7 @@ This list keeps track of which charging stations work (and which dont) with SteV
 |Efacec|QC40B|----------|3.4.3 | OCPP1.5S | working (partially tested) |
 |Efacec|QC90B|----------|3.4.3 | OCPP1.6J | working (partially tested) |
 |Efacec|QC150B|----------|3.4.3 | OCPP1.5S | working (partially tested) |
+|ABB|Terra 54HV|----------|3.4.3 | OCPP1.6J | working (partially tested) |
 
 If you tested SteVe with a charging station not in this list, please add the result or contact us so we can do it.
 We need the following details:
