@@ -19,7 +19,7 @@ This list keeps track of which charging stations work (and which dont) with SteV
 |Mennekes|----------|----------|3.4.1 | ocpp1.6J | working (partially tested) |
 |EVTEC|"&charge"-family|3.x|3.4.1 | ocpp1.5 ocpp1.6 | working (partially tested) |
 |Detas EVchargers|SIRIUS DC| 1.08.708|3.4.2 | OCPP1.6J | working (partially tested) |
-|Efacec|QC40B|----------|3.4.3 | OCPP1.6J | working (partially tested) |
+|Efacec|QC40B|----------|3.4.3 | OCPP1.5S | working (partially tested) |
 |Efacec|QC90B|----------|3.4.3 | OCPP1.6J | working (partially tested) |
 |Efacec|QC150B|----------|3.4.3 | OCPP1.5S | working (partially tested) |
 
