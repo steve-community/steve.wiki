@@ -12,7 +12,7 @@ This list keeps track of which charging stations work (and which dont) with SteV
 | TRITIUM | Veefil-RT | v2.1.7 | 3.2.0 | OCPP1.6J | working |
 | SETEC Power | SET450-40B and SET450-100Y | v2.05 | 3.2.0 | ocpp1.5s | Fully working |
 | ABL | eMH3 - eichrechtskonform | 1.6p1 | 3.4.2 | ocpp1.6s | working(partially tested |
-| ABL | eMH2 / eMH3 | 1.6p2 | 3.4.2 | ocpp 1.5s / 1.6s |
+| ABL | eMH2 / eMH3 | 1.6p2 | 3.4.2 | ocpp 1.5s / 1.6s | working
 |Alfen BV|NG910-60023|----------|3.4.1 | ocpp1.6J | working (partially tested) |
 |In-Tech|----------|----------|3.4.1 | ocpp1.6J | working (partially tested) |
 |DEKRA|Virtual Charger OCTT|OCA (Not Listed)|3.4.1 | ocpp1.6J | working (partially tested) |
