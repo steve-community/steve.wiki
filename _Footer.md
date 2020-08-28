@@ -1,1 +1,0 @@
-I used Steve-3.3.0 to communicate and control a Charger Station and it works fine, It's partially tested. The manufacturer is NANJING POWERCORE TECH, the model is AC002 43kw, I didn't have the firmware version. My charger station works with OCPP1.6. Thanks
