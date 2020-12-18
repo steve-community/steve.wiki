@@ -26,6 +26,7 @@ This list keeps track of which charging stations work (and which dont) with SteV
 |ABB|Terra 54HV|----------|3.4.3 | OCPP1.6J | working (partially tested) |
 |NANJING POWERCORE TECH|AC002 43kw| ? | 3.3.0 | ? | working |
 |Mennekes|SMART 22|0.0.4 Build 3482|3.4.3 | ocpp1.5S | working |
+|Webasto|Live|?|3.4.3|OCPP1.6|working|
 
 If you tested SteVe with a charging station not in this list, please add the result or contact us so we can do it.
 We need the following details:
