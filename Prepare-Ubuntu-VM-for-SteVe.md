@@ -5,7 +5,8 @@ Following you find some basic steps to prepare a Ubuntu VM to run SteVe.
 
 Install Ubuntu LTS 20.04 Server in a Virtual Machine, e.g. using VirtualBox or VMware. 
 Hypervisors like ESXi or Proxmox are fine as well. 
-SteVe does not require any special OS configuration or installation options.
+SteVe does not require any special OS configuration or installation options, but we suggest using UTC as timezone. 
+This can be changed later via `sudo timedatectl set-timezone UTC`
 
 After the Installation finishes log into the system and add the universe package repository (it contains maven):
 
