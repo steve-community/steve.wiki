@@ -42,3 +42,12 @@ and enable+start MariaDB:
 You can now follow the SteVe installation guide at https://github.com/RWTH-i5-IDSG/steve
 
 To enter the SQL commands in Ubuntu just use `sudo mysql`
+
+# UFW configuration
+
+A minimal firewall configuration using would look as follows:
+
+`sudo ufw allow OpenSSH`
+`sudo ufw allow 8080/tcp` (if you changed SteVe's port, change this as well)
+`sudo ufw default deny`
+`sudo ufw enable`
