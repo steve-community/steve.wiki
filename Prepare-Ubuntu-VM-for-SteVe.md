@@ -37,13 +37,7 @@ and enable+start MariaDB:
 
 `sudo systemctl enable mariadb && sudo systemctl start mariadb`
 
-# VM preparation finished
-
-You can now follow the SteVe installation guide at https://github.com/RWTH-i5-IDSG/steve
-
-To enter the SQL commands in Ubuntu just use `sudo mysql`
-
-# UFW configuration
+# (optional) UFW configuration
 
 A minimal firewall configuration using would look as follows:
 
@@ -54,3 +48,15 @@ A minimal firewall configuration using would look as follows:
 `sudo ufw default deny`
 
 `sudo ufw enable`
+
+# (optional) haveged installation
+
+If you are using SSL in an virtual enviroment the installation of haveged is suggested:
+
+`sudo apt install haveged && sudo systemctl enable haveged && sudo systemctl start haveged`
+
+# VM preparation finished
+
+You can now follow the SteVe installation guide at https://github.com/RWTH-i5-IDSG/steve
+
+To enter the SQL commands in Ubuntu just use `sudo mysql`
