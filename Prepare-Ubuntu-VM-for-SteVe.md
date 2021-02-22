@@ -3,7 +3,7 @@ Following you find some basic steps to prepare a Ubuntu VM to run SteVe.
 
 # Install OS
 
-Install Ubuntu LTS 18.04 Server in a Virtual Machine, e.g. using VirtualBox or VMware. 
+Install Ubuntu LTS 20.04 Server in a Virtual Machine, e.g. using VirtualBox or VMware. 
 Hypervisors like ESXi or Proxmox are fine as well. 
 SteVe does not require any special OS configuration or installation options.
 
@@ -11,7 +11,7 @@ After the Installation finishes log into the system and add the universe package
 
 `sudo add-apt-repository universe`
 
-Afterwards completely update the system and reboot to activate newest kernel
+Afterwards completely update the system and reboot to activate the newest kernel
 (This will take some time)
 
 `sudo apt update && sudo apt -y upgrade && sudo reboot`
@@ -24,16 +24,20 @@ To install maven execute:
 
 `sudo apt -y install maven`
 
-Next install MySQL Server, we suggested explicitly selecting version 5.7 as this is currently supported.
+Next install MariaDB, we suggested explicitly selecting version 10.3 as this is currently supported.
 
-`sudo apt -y install mysql-server-5.7`
+`sudo apt install mariadb-server-10.3`
 
-(optional) Configure and set a root password for the MySQL server:
+(optional) Configure and set a root password for the MariaDB server:
 
 `sudo mysql_secure_installation`
+
+and enable+start MariaDB:
+
+`sudo systemctl enable mariadb && sudo systemctl start mariadb`
 
 # VM preparation finished
 
 You can now follow the SteVe installation guide at https://github.com/RWTH-i5-IDSG/steve
 
-To enter the MySQL commands in Ubuntu just use `sudo mysql`
+To enter the SQL commands in Ubuntu just use `sudo mysql`
