@@ -31,6 +31,7 @@ This list keeps track of which charging stations work (and which dont) with SteV
 0.0.4 Build 3585
 |Webasto|Live|?|3.4.3|OCPP1.6J|working|
 |EVBox|Elvi (11kWh)|?|3.4.4|OCPP1.6J|working|
+|innogy|eBox smart Cable|1.2.3|3.4.4| OCPP1.6J | working (partially tested) |
 
 If you tested SteVe with a charging station not in this list, please add the result or contact us so we can do it.
 We need the following details:
