@@ -3,37 +3,36 @@ This list keeps track of which charging stations work (and which dont) with SteV
 
 | Charging Station Manufacturer  | Model    | Firmware | SteVe | OCPP     | Status  |
 |--------------------------------|----------|----------|-------|----------|---------|
-| EBG ComplEo                    | HEADd 41 |        ? | 2.0.6 | ocpp1.2S | working |
-| Delta Electronics | "AC Mini" EVMU3015MWS |v04.04.30.03|3.0.1 @bad5736 | ocpp1.6J | working (partially tested)|
-|Keba | KeContact P30 x-series Master with Slave | V3.09.14 | 3.0.2 | ocpp1.5 | fully working |
+| EBG ComplEo                    | HEADd 41 |        ? | 2.0.6 | OCPP1.2S | working |
+| Delta Electronics | "AC Mini" EVMU3015MWS |v04.04.30.03|3.0.1 @bad5736 | OCPP1.6J | working (partially tested)|
+|Keba | KeContact P30 x-series Master with Slave | V3.09.14 | 3.0.2 | OCPP1.5 | fully working |
 | Alfen | ICU Eve Mini with card reader | 3.4.0-2990 | 3.0.2 | occp1.6J | working (partially tested) |
-| NewMotion | [docile-charge-point](https://github.com/NewMotion/docile-charge-point) | 0.3.0 | 668c470 | ocpp1.6J | working |
+| NewMotion | [docile-charge-point](https://github.com/NewMotion/docile-charge-point) | 0.3.0 | 668c470 | OCPP1.6J | working |
 | ENSTO | Chago EVF200 | 4.21-3390 | 3.0.2 | OCPP1.6J | working(partially tested|
 | TRITIUM | Veefil-RT | v2.1.7 | 3.2.0 | OCPP1.6J | working |
-| SETEC Power | SET450-40B and SET450-100Y | v2.05 | 3.2.0 | ocpp1.5s | Fully working |
-| ABL | eMH3 - eichrechtskonform | 1.6p1 | 3.4.2 | ocpp1.6s | working(partially tested |
-| ABL | eMH2 / eMH3 | 1.6p2 | 3.4.2 | ocpp 1.5s / 1.6s | working
-|Alfen BV|NG910-60023|----------|3.4.1 | ocpp1.6J | working (partially tested) |
-|In-Tech|----------|----------|3.4.1 | ocpp1.6J | working (partially tested) |
-|DEKRA|Virtual Charger OCTT|OCA (Not Listed)|3.4.1 | ocpp1.6J | working (partially tested) |
-|System Level Solution|----------|----------|3.4.1 | ocpp1.6J | working (partially tested) |
-|Mennekes|----------|----------|3.4.1 | ocpp1.6J | working (partially tested) |
-|EVTEC|"&charge"-family|3.x|3.4.1 | ocpp1.5 ocpp1.6 | working (partially tested) |
+| SETEC Power | SET450-40B and SET450-100Y | v2.05 | 3.2.0 | OCPP1.5S | Fully working |
+| ABL | eMH3 - eichrechtskonform | 1.6p1 | 3.4.2 | OCPP1.6S | working(partially tested |
+| ABL | eMH2 / eMH3 | 1.6p2 | 3.4.2 | OCPP1.5S, OCPP1.6S | working
+|Alfen BV|NG910-60023|----------|3.4.1 | OCPP1.6J | working (partially tested) |
+|In-Tech|----------|----------|3.4.1 | OCPP1.6J | working (partially tested) |
+|DEKRA|Virtual Charger OCTT|OCA (Not Listed)|3.4.1 | OCPP1.6J | working (partially tested) |
+|System Level Solution|----------|----------|3.4.1 | OCPP1.6J | working (partially tested) |
+|Mennekes|----------|----------|3.4.1 | OCPP1.6J | working (partially tested) |
+|EVTEC|"&charge"-family|3.x|3.4.1 | OCPP1.5, OCPP1.6 | working (partially tested) |
 |Detas EVchargers|SIRIUS DC| 1.08.708|3.4.2 | OCPP1.6J | working (partially tested) |
 |Efacec|QC40B|----------|3.4.3 | OCPP1.5S | working (partially tested) |
 |Efacec|QC90B|----------|3.4.3 | OCPP1.6J | working (partially tested) |
 |Efacec|QC150B|----------|3.4.3 | OCPP1.5S | working (partially tested) |
 |ABB|Terra 54HV|----------|3.4.3 | OCPP1.6J | working (partially tested) |
 |NANJING POWERCORE TECH|AC002 43kw| ? | 3.3.0 | ? | working |
-|Mennekes|SMART 22|0.0.4 Build 3482|3.4.3 | ocpp1.5S | working |
-|Mennekes|Professional 22|5.12.0-10901|3.4.4 | ocpp1.6J | working |
-|Mennekes|Premium 11|0.0.4 Build 3585|3.4.4 | ocpp1.6J | working |
+|Mennekes|SMART 22|0.0.4 Build 3482|3.4.3 | OCPP1.5S | working |
+|Mennekes|Professional 22|5.12.0-10901|3.4.4 | OCPP1.6J | working |
+|Mennekes|Premium 11|0.0.4 Build 3585|3.4.4 | OCPP1.6J | working |
 0.0.4 Build 3585
 |Webasto|Live|?|3.4.3|OCPP1.6J|working|
 |EVBox|Elvi (11kWh)|?|3.4.4|OCPP1.6J|working|
-|innogy|eBox smart Cable|1.2.3|3.4.4| OCPP1.6J | working (partially tested) |
+|innogy|eBox smart Cable|1.2.3|3.4.4|OCPP1.6J|working (partially tested)|
 
 If you tested SteVe with a charging station not in this list, please add the result or contact us so we can do it.
 We need the following details:
 Charging station manufacturer, charging station model, charging station firmware version (if known), SteVe version, OCPP version used (e.g. OCPP1.5S), status (fully working, partially working, not working)
-
