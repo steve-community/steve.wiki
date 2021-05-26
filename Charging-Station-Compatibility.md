@@ -5,7 +5,7 @@ This list keeps track of which charging stations work (and which dont) with SteV
 |--------------------------------|----------|----------|-------|----------|---------|
 | EBG ComplEo                    | HEADd 41 |        ? | 2.0.6 | OCPP1.2S | working |
 | Delta Electronics | "AC Mini" EVMU3015MWS |v04.04.30.03|3.0.1 @bad5736 | OCPP1.6J | working (partially tested)|
-|Keba | KeContact P30 x-series Master with Slave | V3.09.14 | 3.0.2 | OCPP1.5 | fully working |
+| Keba | KeContact P30 x-series Master with Slave | V3.09.14 | 3.0.2 | OCPP1.5 | fully working |
 | Alfen | ICU Eve Mini with card reader | 3.4.0-2990 | 3.0.2 | occp1.6J | working (partially tested) |
 | NewMotion | [docile-charge-point](https://github.com/NewMotion/docile-charge-point) | 0.3.0 | 668c470 | OCPP1.6J | working |
 | ENSTO | Chago EVF200 | 4.21-3390 | 3.0.2 | OCPP1.6J | working(partially tested|
@@ -27,12 +27,13 @@ This list keeps track of which charging stations work (and which dont) with SteV
 |NANJING POWERCORE TECH|AC002 43kw| ? | 3.3.0 | ? | working |
 |Mennekes|SMART 22|0.0.4 Build 3482|3.4.3 | OCPP1.5S | working |
 |Mennekes|Professional 22|5.12.0-10901|3.4.4 | OCPP1.6J | working |
-|Mennekes|Premium 11|0.0.4 Build 3585|3.4.4 | OCPP1.6J | working |
-0.0.4 Build 3585
+|Mennekes|Premium 11|0.0.4 Build 3585|3.4.4 | OCPP1.6J | working |0.0.4 Build 3585
 |Webasto|Live|?|3.4.3|OCPP1.6J|working|
 |EVBox|Elvi (11kWh)|?|3.4.4|OCPP1.6J|working|
 |innogy|eBox smart Cable|1.2.3|3.4.4|OCPP1.6J|working (partially tested)|
 |ArduinoOcpp| [matth-x/ArduinoOcpp](https://github.com/matth-x/ArduinoOcpp) |----------| 3.4.4 | OCPP1.6J | working |
+| Alpitronic | hypercharger HYC_150 | hyc_v1.3.0 | 3.4.3 | ocpp1.6J | working (partially tested)|
+
 
 If you tested SteVe with a charging station not in this list, please add the result or contact us so we can do it.
 We need the following details:
