@@ -68,7 +68,7 @@ Plan Standard / smallest
 * Bind SteVe to all interfaces by setting: `server.host = 0.0.0.0`
 * Use a *strong* password for `auth.password`
 
-7. Build Steve (we need to enforce lower memory usage on the tiny instance): export `MAVEN_OPTS="-Xmx100m" && mvn package`
+7. Build Steve (we need to enforce lower memory usage on the tiny instance):  `export MAVEN_OPTS="-Xmx100m" && mvn package`
 
 8. Start it. I suggest running it inside screen or tmux: `java -jar target/steve.jar`
 You'll be able to access SteVe via the Lightsail public IP.
