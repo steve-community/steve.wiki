@@ -54,7 +54,7 @@ Plan Standard / smallest
 
 4. Prepare Database (use the username, host and password from earlier):
 
-`mysql -udbmasteruser -hls-e98192e66a6XXXXXXXXXXXXXXXXXX.c0ftlmkcbxge.eu-central-1.rds.amazonaws.com -p`
+`mysql -u dbmasteruser -h ls-e98192e66a6XXXXXXXXXXXXXXXXXX.c0ftlmkcbxge.eu-central-1.rds.amazonaws.com -p`
 
 `mysql> CREATE DATABASE stevedb CHARACTER SET utf8 COLLATE utf8_unicode_ci;`
 
@@ -68,7 +68,7 @@ Plan Standard / smallest
 * Bind SteVe to all interfaces by setting: `server.host = 0.0.0.0`
 * Use a *strong* password for `auth.password`
 
-7. Build Steve (we need to enforce lower memory usage on the tiny instance): `MAVEN_OPTS="-Xmx100m" mvn package`
+7. Build Steve (we need to enforce lower memory usage on the tiny instance): export `MAVEN_OPTS="-Xmx100m" && mvn package`
 
 8. Start it. I suggest running it inside screen or tmux: `java -jar target/steve.jar`
 You'll be able to access SteVe via the Lightsail public IP.
