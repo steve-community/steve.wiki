@@ -33,7 +33,7 @@ This list keeps track of which charging stations work (and which dont) with SteV
 |innogy|eBox smart Cable|1.2.3|3.4.4|OCPP1.6J|working (partially tested)|
 |ArduinoOcpp| [matth-x/ArduinoOcpp](https://github.com/matth-x/ArduinoOcpp) |----------| 3.4.4 | OCPP1.6J | working |
 | Alpitronic | hypercharger HYC_150 | hyc_v1.3.0 | 3.4.3 | ocpp1.6J | working (partially tested)|
-| United Chargers | GRS-14-24-P | 05.41 | 3.4.5 | ocpp1.6J | working (partially tested)|
+| United Chargers | GRIZZL-E GRS-14-24-P | 05.41 | 3.4.5 | ocpp1.6J | working (partially tested)|
 
 
 If you tested SteVe with a charging station not in this list, please add the result or contact us so we can do it.
