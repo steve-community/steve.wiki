@@ -1,3 +1,19 @@
+### How to fix the exception "MySQL and Java are not using the same time zone" ###
+
+SteVe uses UTC as the time zone. This is the OCPP recommendation. We also want MySQL to use UTC in order to prevent various translation issues. The time zone of the _running MySQL instance_ can be changed by running the following statement:
+
+```
+SET GLOBAL time_zone = '+00:00';
+```
+
+However, if MySQL restarts, the config will revert to the default. For the permanent effect, you should add the following line to the config file of MySQL:
+
+```
+default-time-zone='+00:00'
+```
+
+Keep in mind that the config change will affect all databases!
+
 ### How can I upgrade from 1.x.x to 2.x.x? ###
 
 The major release 2.0.0 is backwards incompatible with existing installations,
