@@ -35,6 +35,7 @@ This list keeps track of which charging stations work (and which dont) with SteV
 | Alpitronic | hypercharger HYC_150 | hyc_v1.3.0 | 3.4.3 | ocpp1.6J | working (partially tested)|
 | United Chargers | GRIZZL-E GRS-14-24-P | 05.41 | 3.4.5 | ocpp1.6J | working (partially tested)|
 | TELLUS POWER                    | 4120 |      ? | 3.4.5 | OCPP1.6J | working |...(needs time setting in chargers to be adjusted for initial connection)
+| Wall Box Chargers              | CMX2-0-2-2 (Commander 2) | 5.2.8 | 3.4.5 | OCPP1.6J | working (partially tested) |
 
 If you tested SteVe with a charging station not in this list, please add the result or contact us so we can do it.
 We need the following details:
