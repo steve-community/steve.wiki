@@ -30,7 +30,7 @@ This list keeps track of which charging stations work (and which dont) with SteV
 |Mennekes|Premium 11|0.0.4 Build 3585|3.4.4 | OCPP1.6J | working |0.0.4 Build 3585
 |Webasto|Live|?|3.4.3|OCPP1.6J|working|
 |EVBox|Elvi (11kWh)|?|3.4.4|OCPP1.6J|working|
-|innogy|eBox smart Cable|1.2.3|3.4.4|OCPP1.6J|working (partially tested)|
+|innogy|eBox smart Cable|1.2.3|3.4.8|OCPP1.6J|working|
 |ArduinoOcpp| [matth-x/ArduinoOcpp](https://github.com/matth-x/ArduinoOcpp) |----------| 3.4.4 | OCPP1.6J | working |
 | Alpitronic | hypercharger HYC_150 | hyc_v1.3.0 | 3.4.3 | ocpp1.6J | working (partially tested)|
 | United Chargers | GRIZZL-E GRS-14-24-P | 05.41 | 3.4.5 | ocpp1.6J | working (partially tested)|
