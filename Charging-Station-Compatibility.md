@@ -39,7 +39,7 @@ This list keeps track of which charging stations work (and which dont) with SteV
 | Wall Box Chargers              | PLP1-0-2-2 (Pulsar Plus) | 5.3.19 | 3.4.5 | OCPP1.6J | working (partially tested) |
 | Hager                          | Witty Park               | 1.0.7.4/4.1.2.4 | 3.4.5 | OCPP1.5S | working (partially tested) |
 | Joint                          | EVC10 (c8)               | V00.00.40 | 3.4.5 | OCPP1.6J | working (partially tested) |
-| Bender Charge Controller       | cc612                    | 4.53-5444-a66730dde | 3.4.5 | OCPP1.6J | working (partially tested) |
+| Bender Charge Controller       | cc612                    | 4.53-5444-a66730dde | 3.4.8 | OCPP1.6J | working (partially tested) |
 
 If you tested SteVe with a charging station not in this list, please add the result or contact us so we can do it.
 We need the following details:
