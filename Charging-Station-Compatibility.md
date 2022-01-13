@@ -1,5 +1,8 @@
 This list keeps track of which charging stations work (and which dont) with SteVe. 
 
+If you tested SteVe with a charging station not in this list, please add the result or contact us so we can do it.
+We need the following details:
+Charging station manufacturer, charging station model, charging station firmware version (if known), SteVe version, OCPP version used (e.g. OCPP1.5S), status (fully working, partially working, not working).
 
 | Charging Station Manufacturer  | Model    | Firmware | SteVe | OCPP     | Status  |
 |--------------------------------|----------|----------|-------|----------|---------|
@@ -40,7 +43,3 @@ This list keeps track of which charging stations work (and which dont) with SteV
 | Hager                          | Witty Park               | 1.0.7.4/4.1.2.4 | 3.4.5 | OCPP1.5S | working (partially tested) |
 | Joint                          | EVC10 (c8)               | V00.00.40 | 3.4.5 | OCPP1.6J | working (partially tested) |
 | Bender Charge Controller       | cc612                    | 4.53-5444-a66730dde | 3.4.8 | OCPP1.6J | working (partially tested) |
-
-If you tested SteVe with a charging station not in this list, please add the result or contact us so we can do it.
-We need the following details:
-Charging station manufacturer, charging station model, charging station firmware version (if known), SteVe version, OCPP version used (e.g. OCPP1.5S), status (fully working, partially working, not working)
