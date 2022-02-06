@@ -14,7 +14,7 @@ Charging station manufacturer, charging station model, charging station firmware
 | ENSTO | Chago EVF200 | 4.21-3390 | 3.0.2 | OCPP1.6J | working(partially tested|
 | TRITIUM | Veefil-RT | v2.1.7 | 3.2.0 | OCPP1.6J | working |
 | SETEC Power | SET450-40B and SET450-100Y | v2.05 | 3.2.0 | OCPP1.5S | Fully working |
-| ABL | eMH3 - eichrechtskonform | 1.6p1 | 3.4.2 | OCPP1.6S | working(partially tested |
+| ABL | eMH3 - eichrechtskonform | 1.8 | 3.4.8 | OCPP1.6S | Fully working |
 | ABL | eMH2 / eMH3 | 1.6p2 | 3.4.2 | OCPP1.5S, OCPP1.6S | working
 |Alfen BV|NG910-60023|----------|3.4.1 | OCPP1.6J | working (partially tested) |
 |In-Tech|----------|----------|3.4.1 | OCPP1.6J | working (partially tested) |
