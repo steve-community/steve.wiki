@@ -43,4 +43,4 @@ Charging station manufacturer, charging station model, charging station firmware
 | Hager                          | Witty Park               | 1.0.7.4/4.1.2.4 | 3.4.5 | OCPP1.5S | working (partially tested) |
 | Joint                          | EVC10 (c8)               | V00.00.40 | 3.4.5 | OCPP1.6J | working (partially tested) |
 | Bender Charge Controller       | cc612                    | 4.53-5444-a66730dde | 3.4.8 | OCPP1.6J | working (partially tested) |
-| Entratek Power Dot Eco         | EN+                      | 37                  |1.1.538 | OCPP1.6J | working (partially tested) |
+| Entratek Power Dot Eco         | EN+                      | 37                  |3.4.8 | OCPP1.6J | working (partially tested) |
