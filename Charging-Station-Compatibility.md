@@ -45,3 +45,5 @@ Charging station manufacturer, charging station model, charging station firmware
 | Bender Charge Controller       | cc612                    | 4.53-5444-a66730dde | 3.4.8 | OCPP1.6J | working (partially tested) |
 | Entratek Power Dot Eco         | EN+                      | 37                  |3.4.8 | OCPP1.6J | working (partially tested) |
 | ArkTech                        | AKEV22                   | ARK-0111000-20211206 | 3.4.9 | OCCP1.6J | working (partially tested) |
+| ArkTech                        | eFlex 40DC               | 2.1.3-6-LAN | 3.4.9 | OCCP1.6J | working (partially tested) |
+
