@@ -49,4 +49,4 @@ Charging station manufacturer, charging station model, charging station firmware
 | ROLEC | QUANTUM | Unknown | ver. 3.4.9 | OCCP1.6J | working |
 | Wallbox Spain | Commander 2 | Unknown | ver. 3.4.9 | OCCP1.6J | working (partially tested) |
 | Wallbox Spain | Copper SB | Unknown | ver. 3.4.9 | OCCP1.6J | working (partially tested) |
-| Schneider Electric | ver. 3.4 RUN 4 | EVlink Smart Wallbox EVB1A22P4RI | ver. 3.4.9 | OCCP1.6J | working (partially tested) |
+| Schneider Electric | EVlink Smart Wallbox EVB1A22P4RI | ver. 3.4 RUN 4 | ver. 3.4.9 | OCCP1.6J | working (partially tested) |
