@@ -53,3 +53,4 @@ Charging station manufacturer, charging station model, charging station firmware
 | Schneider Electric | EVlink Smart Wallbox EVB1A22P4RI | ver. 3.4 RUN 4 | ver. 3.4.9 | OCCP1.6J | working (partially tested) |
 |WEG|WEMOB G2|----------|——————- | OCPP1.6J | working |
 | Zaptec | PRO | 3.2.5.3 | 3.4.9 | ocpp1.6J | working (partially tested)
+| Go-E   | Go-E Charger V3  |  ?  | 3.4.9 | OCPP v1.6 | working (partially tested)
