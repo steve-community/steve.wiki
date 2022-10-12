@@ -17,7 +17,7 @@ Charging station manufacturer, charging station model, charging station firmware
 | ABL | eMH3 - eichrechtskonform | 1.8 | 3.4.8 | OCPP1.6S | Fully working |
 | ABL | eMH2 / eMH3 | 1.6p2 | 3.4.2 | OCPP1.5S, OCPP1.6S | working
 |Alfen BV|NG910-60023|----------|3.4.1 | OCPP1.6J | working (partially tested) |
-|In-Tech|----------|----------|3.4.1 | OCPP1.6J | working (partially tested) |
+|chargebyte (formerly in-tech)|----------|----------|3.4.1 | OCPP1.6J | working (partially tested) |
 |DEKRA|Virtual Charger OCTT|OCA (Not Listed)|3.4.1 | OCPP1.6J | working (partially tested) |
 |System Level Solution|----------|----------|3.4.1 | OCPP1.6J | working (partially tested) |
 |Mennekes|----------|----------|3.4.1 | OCPP1.6J | working (partially tested) |
