@@ -1,6 +1,6 @@
-This list keeps track of which charging stations work (and which dont) with SteVe. 
+This list keeps track of which charging stations work (and which don't) with SteVe. 
 
-If you tested SteVe ,with a charging station not in this list, please add the result or contact us so we can do it.
+If you tested SteVe, with a charging station not on this list, please add the result or contact us so we can do it.
 We need the following details:
 Charging station manufacturer, charging station model, charging station firmware version (if known), SteVe version, OCPP version used (e.g. OCPP1.5S), status (fully working, partially working, not working).
 
@@ -48,9 +48,10 @@ Charging station manufacturer, charging station model, charging station firmware
 | ArkTech                        | eFlex 40DC               | 2.1.3-6-LAN | 3.4.9 | OCCP1.6J | working (partially tested) |
 | ROLEC | QUANTUM | Unknown | ver. 3.4.9 | OCCP1.6J | working |
 | ROLEC | Wallpod | Unknown | ver. 3.4.9 | OCCP1.6J | working |
-| Wallbox Spain | Commander 2 | Unknown | ver. 3.4.9 | OCCP1.6J | working (partially tested) |
-| Wallbox Spain | Copper SB | Unknown | ver. 3.4.9 | OCCP1.6J | working (partially tested) |
-| Schneider Electric | EVlink Smart Wallbox EVB1A22P4RI | ver. 3.4 RUN 4 | ver. 3.4.9 | OCCP1.6J | working (partially tested) |
+| Wallbox Spain | Commander 2 | Unknown | 3.4.9 | OCCP1.6J | working (partially tested) |
+| Wallbox Spain | Copper SB | Unknown | 3.4.9 | OCCP1.6J | working (partially tested) |
+| Schneider Electric | EVlink Smart Wallbox EVB1A22P4RI | ver. 3.4 RUN 4 | 3.4.9 | OCCP1.6J | working (partially tested) |
 |WEG|WEMOB G2|----------|——————- | OCPP1.6J | working |
 | Zaptec | PRO | 3.2.5.3 | 3.4.9 | ocpp1.6J | working (partially tested)
 | Go-E   | Go-E Charger V3  |  ?  | 3.4.9 | OCPP v1.6 | working (partially tested)
+| ABB | TAC W22-T-R-C-0 | V1.5.2 | 3.4.9 | OCCP1.6J | partially working |
