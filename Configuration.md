@@ -17,3 +17,7 @@ If your server has multiple network interfaces, using `0.0.0.0` as the [server h
 ### HTTPS ###
 
 The basic building blocks to use HTTPS with SteVe are already there. You should enable it in the properties file and change the port if you wish. The main part is the keystore path and password, which have to be set. Java Keystore is a "store" that can hold private keys, certificates, etc. You should create one using the Java Keytool. Here is one tutorial: https://www.digitalocean.com/community/tutorials/java-keytool-essentials-working-with-java-keystores
+
+### REST APIs ###
+
+The functionality of some of the Web UIs is offered as REST APIs as well. In order to expose them, you need to set an [API key and value](https://github.com/steve-community/steve/blob/master/src/main/resources/config/prod/main.properties#L20-L24) for your environment (`prod` is just an example). The OpenAPI 3 schema can be retrieved at `/manager/v3/api-docs` of a running steve instance. The file is not meant to be human-readable. You can copy/paste its contents to https://editor.swagger.io/ in order to browse the endpoints and their specifications.
