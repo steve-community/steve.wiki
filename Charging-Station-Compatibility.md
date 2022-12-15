@@ -59,3 +59,4 @@ Charging station manufacturer, charging station model, charging station firmware
 | ABB | TAC W22-T-R-C-0 | V1.5.2 | 3.4.9 | OCCP1.6J | partially working |
 | Homecharge | HC11L | 1.0.8 | 3.4.9 | OCPP v1.6 | working (partially tested) |
 | ETREL | INCH PRO G-PC1Z5BY40 | V5.0.1 | 3.4.9 | OCCP1.6J | working (partially tested) |
+| Juice Technology | Juice Charger me | 5.20.0-12975 | 3.4.9 | OCCP1.6J | working |
