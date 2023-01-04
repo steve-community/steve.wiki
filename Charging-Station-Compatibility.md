@@ -28,6 +28,7 @@ Charging station manufacturer, charging station model, charging station firmware
 |Efacec|QC150B|----------|3.4.3 | OCPP1.5S | working (partially tested) |
 |ABB|Terra 54HV|----------|3.4.3 | OCPP1.6J | working (partially tested) |
 |NANJING POWERCORE TECH|AC002 43kw| ? | 3.3.0 | ? | working |
+|NANJING POWERCORE TECH|AC003T27 | 4.6.0 | OCPP1.6J | 3.5.0 | working |
 |Mennekes|SMART 22|0.0.4 Build 3482|3.4.3 | OCPP1.5S | working |
 |Mennekes|Professional 22|5.12.0-10901|3.4.4 | OCPP1.6J | working |
 |Mennekes|Premium 11|0.0.4 Build 3585|3.4.4 | OCPP1.6J | working |0.0.4 Build 3585
