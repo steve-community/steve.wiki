@@ -20,4 +20,10 @@ The basic building blocks to use HTTPS with SteVe are already there. You should 
 
 ### REST APIs ###
 
-The functionality of some of the Web UIs is offered as REST APIs as well. In order to expose them, you need to set an [API key and value](https://github.com/steve-community/steve/blob/master/src/main/resources/config/prod/main.properties#L20-L24) for your environment (`prod` is just an example). The OpenAPI 3 schema can be retrieved at `/manager/v3/api-docs` of a running steve instance. The file is not meant to be human-readable. You can copy/paste its contents to https://editor.swagger.io/ in order to browse the endpoints and their specifications.
+The functionality of some of the Web UIs is offered as REST APIs as well. In order to expose them, you need to set an [API key and value](https://github.com/steve-community/steve/blob/master/src/main/resources/config/prod/main.properties#L20-L24) for your environment (`prod` is just an example). The header must be set as follows in the exemplary HTTP call (`12345` is the `webapi.value`):
+
+```
+curl -H "STEVE-API-KEY: 12345" http://localhost:8080/steve/api/v1/ocppTags
+```
+
+The OpenAPI 3 schema can be retrieved at `/manager/v3/api-docs` of a running steve instance. The file is not meant to be human-readable. You can copy/paste its contents to https://editor.swagger.io/ in order to browse the endpoints and their specifications.
