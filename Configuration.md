@@ -22,10 +22,22 @@ The basic building blocks to use HTTPS with SteVe are already there. You should 
 
 The functionality of some of the Web UIs is offered as REST APIs as well. In order to expose them, you need to set an [API key and value](https://github.com/steve-community/steve/blob/master/src/main/resources/config/prod/main.properties#L20-L24) for your environment (`prod` is just an example). The header must be set as follows in the exemplary HTTP call (`12345` is the `webapi.value`):
 
+**Examples:**
+
+Retrieve a list of all RFID-Tags:
 ```
 curl -H "STEVE-API-KEY: 12345" http://localhost:8080/steve/api/v1/ocppTags
-
-curl -H "STEVE-API-KEY: 12345" http://localhost:8080/steve/api/v1/transactions?ocppIdTag=tag001
 ```
+
+Retrieve all transactions of Tag "tag007"
+```
+curl -H "STEVE-API-KEY: 12345" http://localhost:8080/steve/api/v1/transactions?ocppIdTag=tag007
+```
+
+Retrieve a list of all transactions in January 2023
+```
+curl -H "STEVE-API-KEY: 12345" "http://localhost:8080/steve/api/v1/transactions?from=2023-01-01T00:00:00&to=2023-02-01T00:00:00&periodType=FROM_TO"
+```
+
 
 The OpenAPI 3 schema can be retrieved at `/manager/v3/api-docs` of a running steve instance. The file is not meant to be human-readable. You can copy/paste its contents to https://editor.swagger.io/ in order to browse the endpoints and their specifications.
