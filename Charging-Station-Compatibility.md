@@ -62,3 +62,4 @@ Charging station manufacturer, charging station model, charging station firmware
 | ETREL | INCH PRO G-PC1Z5BY40 | V5.0.1 | 3.4.9 | OCCP1.6J | working (partially tested) |
 | Juice Technology | Juice Charger me | 5.20.0-12975 | 3.4.9 | OCCP1.6J | working |
 | Phoenix Contact | CHARX SEC-3000 | 1.2.3 | 3.5.0 | OCCP1.6J | working |
+| Wallbe | Pro Plus | SL-01.04.21 | ? | OCCP1.6J | working |
