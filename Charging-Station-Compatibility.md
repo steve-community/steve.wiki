@@ -63,4 +63,4 @@ Charging station manufacturer, charging station model, charging station firmware
 | Juice Technology | Juice Charger me | 5.20.0-12975 | 3.4.9 | OCCP1.6J | working |
 | Phoenix Contact | CHARX SEC-3000 | 1.2.3 | 3.5.0 | OCCP1.6J | working |
 | Wallbe | Pro Plus | SL-01.04.21 | ? | OCCP1.6J | working |
-| SCHRACK | i-CHARGE CION Pro | 5.29.1-13419-b2601997d8 | 3.5.0 | OCCP1.6S | working |
+| SCHRACK | i-CHARGE CION Pro | 5.29.1-13419-b2601997d8 | 3.5.0 | OCCP1.5S | working |
