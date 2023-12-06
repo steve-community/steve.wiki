@@ -1,1 +1,1 @@
-Flextron AC and DC Chargers | 3.3Kwh OCPP GSM | OCPP WIFI Compatible with steve 
+Flextron AC and DC Chargers | 3.3Kwh OCPP GSM | OCPP WIFI Compatible with steve | OCPP1.6J | Manufacturer - Flextron - Tested and working
