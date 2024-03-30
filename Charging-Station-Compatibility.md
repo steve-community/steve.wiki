@@ -65,3 +65,4 @@ Charging station manufacturer, charging station model, charging station firmware
 | Wallbe | Pro Plus | SL-01.04.21 | ? | OCCP1.6J | working |
 | SCHRACK | i-CHARGE CION Pro | 5.29.1-13419-b2601997d8 | 3.5.0 | OCCP1.5S | working |
 | Circontrol | eVolve Smart T | 3.9.1 | 3.6.0 | OCPP1.6J | working (partially tested |
+| Topdon | PulseQ Level 2 EV Charger | AC_DUL_2.11TO | 3.6.0 | OCPP1.6J | Working (partially tested)
