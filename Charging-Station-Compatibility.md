@@ -67,3 +67,6 @@ Charging station manufacturer, charging station model, charging station firmware
 | Circontrol | eVolve Smart T | 3.9.1 | 3.6.0 | OCPP1.6J | working (partially tested |
 | Topdon | PulseQ Level 2 EV Charger | AC_DUL_2.11TO | 3.6.0 | OCPP1.6J | Working (partially tested) |
 | Innogy | eBox smart | 2.2.0 | 3.6.0 (docker) | OCPP 1.6j | working (partially tested) |
+| EM2GO | Pro Power | AC_DE3_1.12 | 3.7.1 | OCPP 1.6j | working |
+| EM2GO | Duo Power | 1.31.3 | 3.7.1 | OCPP 1.6j | working |
+| ZEROVA | CSU3 | 3.0.5 | 3.7.1 | OCPP 1.6j | working |
