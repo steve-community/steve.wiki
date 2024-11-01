@@ -52,9 +52,10 @@ Plan Standard / smallest
 
 2. Update everything: `sudo apt update && sudo apt -y upgrade` (don't override the configs)
 
-3a. Install required packages: `sudo apt install maven 
-3b. sudo apt install mysql-client`
-3c. sudo apt-get install openjdk-17-jdk
+3. Install required packages:
+# a. `sudo apt install maven` 
+# b. `sudo apt install mysql-client`
+# c. `sudo apt-get install openjdk-17-jdk`
 
 4. Prepare Database (use the username, host and password from earlier):
 
