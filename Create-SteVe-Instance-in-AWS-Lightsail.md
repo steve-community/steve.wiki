@@ -9,9 +9,11 @@ AWS Services -> Lightsail
 
 2. Create Instance,
 Platform Linux/Unix,
-OS Only Ubuntu 18.04 LTS,
+OS Only Ubuntu 18.04 LTS, 
+-> Status 2024: UBUNTU 24.x
 Upload public key,
-select smallest plan
+select smallest plan 
+-> Status 2024: Memory Minimum 1GB
 
 ![lightsail-1-create-instance](https://github.com/RWTH-i5-IDSG/steve/raw/master/website/screenshots/lightsail-1-create-instance.PNG)
 
@@ -50,7 +52,9 @@ Plan Standard / smallest
 
 2. Update everything: `sudo apt update && sudo apt -y upgrade` (don't override the configs)
 
-3. Install required packages: `sudo apt install maven mysql-client-core-5.7`
+3a. Install required packages: `sudo apt install maven 
+3b. sudo apt install mysql-client`
+3c. sudo apt-get install openjdk-17-jdk
 
 4. Prepare Database (use the username, host and password from earlier):
 
@@ -68,7 +72,7 @@ Plan Standard / smallest
 * Bind SteVe to all interfaces by setting: `server.host = 0.0.0.0`
 * Use a *strong* password for `auth.password`
 
-7. Build Steve (we need to enforce lower memory usage on the tiny instance):  `export MAVEN_OPTS="-Xmx100m" && mvn package`
+7. Build Steve (we need to enforce lower memory usage on the tiny instance):  `export MAVEN_OPTS="-Xmx200m" && mvn package`
 
 8. Start it. I suggest running it inside screen or tmux: `java -jar target/steve.jar`
 You'll be able to access SteVe via the Lightsail public IP.
