@@ -71,3 +71,6 @@ Charging station manufacturer, charging station model, charging station firmware
 | EM2GO | Duo Power | 1.31.3 | 3.7.1 | OCPP 1.6j | working |
 | ZEROVA | CSU3 | 3.0.5 | 3.7.1 | OCPP 1.6j | working |
 |cFos eMobility|[cfos-power-brain](https://www.cfos-emobility.de/de/cfos-power-brain/cfos-power-brain.htm)|2.2.1|3.7.1| OCPP 1.6j | working |
+| Vestel | EVC04 | v3.118.0 | 3.7.1 | OCPP 1.6j | working |
+
+
