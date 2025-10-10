@@ -28,7 +28,7 @@ The credentials come from the `web_user` database table. An entry similar to the
 
 While `username` and `password` combination is used to sign in to the Web UIs, `username` and `api_password` combination is relevant for APIs.
 Keep in mind that we store [bcrypt](https://en.wikipedia.org/wiki/Bcrypt)-hashed values under `password` and `api_password`.
-The `<credentials>` part of the header is Base64 encoding of `username `and `api_password` joined by a single colon `:`.
+So, the `<credentials>` part of the header is Base64 encoding of `username `and `api_password` (plain value) joined by a single colon `:`.
 
 Note: If you click on the _APIs_ from the main menu of Web UI, you will be directed to Swagger UI. This page lists all API endpoints and you can make API calls directly from this page within your browser. On the right side, you should see an _Authorize_ button. Upon clicking on it, enter your `username` and `api_password` (the plain value, not the hash of it) in the popup. Afterwards, the calls you will be making from this page will include the correct Auth header with the correct value. The documentation even renders the respective `curl` commands for each endpoint, such as:
 
