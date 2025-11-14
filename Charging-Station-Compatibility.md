@@ -34,7 +34,7 @@ Charging station manufacturer, charging station model, charging station firmware
 |Mennekes|Premium 11|0.0.4 Build 3585|3.4.4 | OCPP1.6J | working |0.0.4 Build 3585
 |Webasto|Live|?|3.4.3|OCPP1.6J|working|
 |EVBox|Elvi (11kWh)|?|3.4.4|OCPP1.6J|working|
-|Compleo (formerly innogy)|[eBox smart](https://www.compleo-charging.com/ebox-faq) |2.5.1|3.8.0|OCPP1.6J|working|
+|Compleo (formerly innogy)|[eBox smart](https://www.compleo-charging.com/ebox-faq) |2.6.1|3.8.0|OCPP1.6J|working|
 |ArduinoOcpp| [matth-x/ArduinoOcpp](https://github.com/matth-x/ArduinoOcpp) |----------| 3.4.4 | OCPP1.6J | working |
 |[OpenEVSE](https://github.com/OpenEVSE)| [matth-x/ArduinoOcpp](https://github.com/matth-x/ArduinoOcpp) |ESP32 v4.1.0+| 3.4.4 | OCPP1.6J | working |
 | Alpitronic | hypercharger HYC_150 | hyc_v1.3.0 | 3.4.3 | ocpp1.6J | working (partially tested)|
