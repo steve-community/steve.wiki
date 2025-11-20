@@ -1,5 +1,3 @@
-# OCPP 1.6 Security Profiles Configuration Guide
-
 This document describes how to configure SteVe to support the three OCPP 1.6 security profiles defined in the OCPP 1.6 Security Whitepaper Edition 3.
 
 ## Security Profile Overview
