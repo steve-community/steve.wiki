@@ -2,21 +2,19 @@
 
 This document describes how to configure SteVe to support the three OCPP 1.6 security profiles defined in the OCPP 1.6 Security Whitepaper Edition 3.
 
----
-
 ## Security Profile Overview
 
-### Profile 0: Unsecured Transport with Basic Authentication
+### Profile 0: Unsecured Transport, no Auth
 - **Transport**: HTTP or WebSocket (ws://)
-- **Authentication**: HTTP Basic Authentication
+- **Authentication**: None
 - **Encryption**: None
-- **Use Case**: Development, testing, closed networks
+- **Use Case**: Development, testing, closed networks. Not recommended for production.
 
 ### Profile 1: Unsecured Transport with Basic Authentication
 - **Transport**: HTTP or WebSocket (ws://)
 - **Authentication**: HTTP Basic Authentication + Charge Point Password
 - **Encryption**: None
-- **Use Case**: Private networks with additional authentication layer
+- **Use Case**: Private networks with additional authentication layer. Not recommended for production.
 
 ### Profile 2: TLS with Basic Authentication
 - **Transport**: HTTPS or Secure WebSocket (wss://)
@@ -30,81 +28,102 @@ This document describes how to configure SteVe to support the three OCPP 1.6 sec
 - **Encryption**: TLS 1.2 or higher
 - **Use Case**: High-security production environments
 
----
 
-## Configuration Properties
+## General notes
 
-Add these properties to `application-prod.properties` or `application-test.properties`:
+SteVe implements all aspects and operations of the security paper. 
+The configuration of the station (i.e. which security profile a station is using) is the determining factor what kind of requirements and checks SteVe applies with regards to security profile decision.
+However, the way SteVe is configured will have an affect on the profile(s) that are supported, as well.
 
-```properties
-# OCPP Security Profile (0, 1, 2, or 3)
-ocpp.security.profile=2
+The Charge Point details page has these two new fields to configure:
 
-# TLS Configuration (required for Profile 2 and 3)
-ocpp.security.tls.enabled=true
+<img width="634" height="62" alt="Screenshot 2025-11-20 at 13 07 28" src="https://github.com/user-attachments/assets/5eb9a685-09a0-45cc-8a02-38e5b1f312b3" />
 
-# Server Keystore (contains server certificate and private key)
-ocpp.security.tls.keystore.path=/path/to/server-keystore.jks
-ocpp.security.tls.keystore.password=your-keystore-password
-ocpp.security.tls.keystore.type=JKS
+Security Profile menu lists all available options:
 
-# Truststore (contains trusted CA certificates)
-ocpp.security.tls.truststore.path=/path/to/truststore.jks
-ocpp.security.tls.truststore.password=your-truststore-password
-ocpp.security.tls.truststore.type=JKS
+<img width="484" height="99" alt="Screenshot 2025-11-20 at 13 16 45" src="https://github.com/user-attachments/assets/98c8e93f-8be3-451e-96fb-505c058844d2" />
 
-# Client Certificate Authentication (required for Profile 3)
-ocpp.security.tls.client.auth=false
+As default, all existing stations are migrated to use the profile 0. A password MUST be set for profiles 1 and 2. 
 
-# TLS Protocol Versions (comma-separated)
-ocpp.security.tls.protocols=TLSv1.2,TLSv1.3
+If you want to support profiles 2 and 3, one major operational decision relies on whether you are running SteVe standalone or behind a proxy:
 
-# TLS Cipher Suites (optional, leave empty for defaults)
-ocpp.security.tls.ciphers=
+* **Standalone:** SteVe itself MUST be configured accordingly to support TLS and mTLS.
+* **Behind a proxy (or load balancer):** Assuming the proxy terminating TLS and SteVe just running on plain HTTP behind proxy, the proxy MUST be configured to do all certificate validation checks (outside of scope of this documentation). Moreover, the proxy MUST be configured to forward the client certificate to SteVe for it to do some additional business-related checks.
+
+The following two configuration groups are introduced or extended. You need to change them and set values according to your setup and configuration.
+
+### 1. Spring Boot Server SSL config
+
+```yml
+server:  
+  ssl:
+    enabled: ${https.enabled}
+    key-store-type:
+    key-store: ${keystore.path}
+    key-store-password: ${keystore.password}
+    trust-store-type:
+    trust-store:
+    trust-store-password:
+    enabled-protocols:
+      - TLSv1.2
+      - TLSv1.3
+    ciphers:
+    # or 'need' for strict security profile 3 (mTLS)
+    client-auth: want
 ```
 
----
+If you want to support profiles 2 and 3 and are not running SteVe behind a proxy or load balancer, these must be set. Essentially, these will give the application the capability to deal with certificates. `key-store`-prefixed parameters are necessary for profile 2 (i.e. the server certificates). `trust-store`-prefixed parameters are necessary for profile 3, additionally (i.e. client certificates).
 
-## Profile 0 Configuration (Unsecured)
+If you are running SteVe behind a proxy or load balancer, the proxy or load balancer MUST be configured accordingly. The configuration above is not necessarily needed for profiles 2 and 3, but `key-store`-prefixed parameters are still necessary if you want to be able to create and sign certificates locally (related to `SignCertificate.req`).
 
-**⚠️ NOT RECOMMENDED FOR PRODUCTION**
+### 2. SteVe config
 
-```properties
-ocpp.security.profile=0
-ocpp.security.tls.enabled=false
-
-# Use HTTP Basic Auth credentials
-auth.user=admin
-auth.password=your-password
+```yml
+steve:
+  ocpp:
+    # OCPP 1.6 Security Profiles Configuration
+    # Other settings will be taken from server.ssl
+    security:
+      # Profile 0: No HTTP basic authentication, no TLS
+      # Profile 1: HTTP basic authentication, no TLS
+      # Profile 2: HTTP basic authentication, TLS with server-side certificate
+      # Profile 3: TLS with client-side certificate, TLS with server-side certificate -> mutual TLS (mTLS)
+      profile: 0
+      certificate-validity-years: 1
+      # See de.rwth.idsg.steve.service.CertificateValidator for documentation
+      client-cert-header-from-proxy:
 ```
+
+- `profile`: This is actually not doing much other than being a criterion whether to enable certificate signing (see `CertificateSigningServiceLocal`, related to `SignCertificate.req`). It will be enabled for profiles 2 and 3. 
+- `certificate-validity-years`: If `CertificateSigningServiceLocal` is enabled (see previous point), this parameter defines the validity time period when creating new certificates.
+- `client-cert-header-from-proxy`: If you want to support profile 3 (mTLS) and run the app in a setup with reverse proxy (or other components in front of the communication chain) where you terminate TLS, these components need proper and complete configuration regarding mTLS. They MUST validate all aspects of the client cert. Moreover, they MUST be configured to forward the client cert as header to us, because we need to check 2 extra attributes: O (organizationName) of the cert subject has to match CpoName config of the station. CN (commonName) of the cert subject field has to match the serial number of the station. This parameter defines the custom header under which the cert will be forwarded to us from a reverse proxy or load balancer.
+
+
+## Profile 0: Unsecured Transport, no Auth
+
+No config YML changes necessary, if all stations will be using this.
 
 **WebSocket URL**: `ws://your-server:8080/steve/websocket/CentralSystemService/{chargePointId}`
 
----
 
-## Profile 1 Configuration (Basic Auth Only)
+## Profile 1: Unsecured Transport with Basic Authentication
 
-**⚠️ NOT RECOMMENDED FOR PRODUCTION**
+No config YML changes necessary. 
 
-```properties
-ocpp.security.profile=1
-ocpp.security.tls.enabled=false
-
-# Configure charge point authorization keys in database
-# Each charge point should have an authorization_key set
-```
+The station MUST be configured to use profile 1 in SteVe (see screenshots above) with an auth password in database.
 
 **WebSocket URL**: `ws://your-server:8080/steve/websocket/CentralSystemService/{chargePointId}`
 
-**Database**: Set `authorization_key` column in `charge_box` table for each charge point.
+The WebSocket connection request MUST have the following header:
 
----
+`AUTHORIZATION: Basic <Base64 encoded(<ChargePointId>:<AuthorizationKey>)>`
 
-## Profile 2 Configuration (TLS + Basic Auth)
 
-**✅ RECOMMENDED FOR PRODUCTION**
+## Profile 2: TLS with Basic Authentication
 
-### Step 1: Generate Server Certificate
+One of the both:
+
+### a) When running Steve standalone: 
 
 ```bash
 # Create server keystore with self-signed certificate (for testing)
@@ -118,211 +137,113 @@ keytool -genkeypair -alias steve-server \
 # (Use openssl to convert PEM to PKCS12, then import to JKS)
 ```
 
-### Step 2: Configure Properties
+```yml
+# only relevant parts are shown
+server:  
+  ssl:
+    enabled: true
+    key-store-type: JKS
+    key-store: /opt/steve/certs/server-keystore.jks
+    key-store-password: changeit
+    enabled-protocols:
+      - TLSv1.2
+      - TLSv1.3
 
-```properties
-ocpp.security.profile=2
-ocpp.security.tls.enabled=true
-
-# Server certificate
-ocpp.security.tls.keystore.path=/opt/steve/certs/server-keystore.jks
-ocpp.security.tls.keystore.password=changeit
-ocpp.security.tls.keystore.type=JKS
-
-# Enable HTTPS on Jetty
-https.enabled=true
-https.port=8443
-keystore.path=/opt/steve/certs/server-keystore.jks
-keystore.password=changeit
-
-# Client authentication NOT required for Profile 2
-ocpp.security.tls.client.auth=false
+steve:
+  ocpp:
+    security:
+      profile: 2
+      certificate-validity-years: 1
 ```
 
-### Step 3: Configure Charge Points
+### b) When running Steve behind proxy:
 
-**WebSocket URL**: `wss://steve.example.com:8443/steve/websocket/CentralSystemService/{chargePointId}`
+Configure the proxy to support server certificates and terminate TLS.
 
-**Certificate**: Charge points must trust the server certificate. Install the CA certificate or server certificate on charge points.
+--
 
----
+The station MUST be configured to use profile 2 in SteVe (see screenshots above) with an auth password in database.
 
-## Profile 3 Configuration (Mutual TLS)
+**WebSocket URL**: `wss://your-server:8080/steve/websocket/CentralSystemService/{chargePointId}`
 
-**✅ RECOMMENDED FOR HIGH-SECURITY ENVIRONMENTS**
+The WebSocket connection request MUST have the following header:
 
-### Step 1: Generate CA Certificate
+`AUTHORIZATION: Basic <Base64 encoded(<ChargePointId>:<AuthorizationKey>)>`
 
-```bash
-# Create CA private key and certificate
-openssl genrsa -out ca-key.pem 4096
-openssl req -new -x509 -days 3650 -key ca-key.pem -out ca-cert.pem \
-  -subj "/CN=SteVe CA/O=Example/C=US"
-```
+Charge points must trust the server certificate. Install the CA certificate or server certificate on charge points.
 
-### Step 2: Generate Server Certificate (Signed by CA)
 
-```bash
-# Generate server private key and CSR
-openssl genrsa -out server-key.pem 2048
-openssl req -new -key server-key.pem -out server.csr \
-  -subj "/CN=steve.example.com/O=Example/C=US"
+## Profile 3: TLS with Client-Side Certificates
 
-# Sign server certificate with CA
-openssl x509 -req -in server.csr -CA ca-cert.pem -CAkey ca-key.pem \
-  -CAcreateserial -out server-cert.pem -days 365
+One of the both:
 
-# Convert to PKCS12
-openssl pkcs12 -export -in server-cert.pem -inkey server-key.pem \
-  -out server.p12 -name steve-server -passout pass:changeit
-
-# Import to JKS keystore
-keytool -importkeystore -srckeystore server.p12 -srcstoretype PKCS12 \
-  -destkeystore server-keystore.jks -deststoretype JKS \
-  -srcstorepass changeit -deststorepass changeit
-```
-
-### Step 3: Create Truststore with CA Certificate
+### a) When running Steve standalone: 
 
 ```bash
-# Import CA certificate to truststore
+# Create server keystore with self-signed certificate (for testing)
+keytool -genkeypair -alias steve-server \
+  -keyalg RSA -keysize 2048 -validity 365 \
+  -keystore server-keystore.jks \
+  -storepass changeit \
+  -dname "CN=steve.example.com, OU=SteVe, O=Example, L=City, ST=State, C=US"
+
+# OR: Import existing certificate and private key
+# (Use openssl to convert PEM to PKCS12, then import to JKS)
+
+# Import CA certificate of the station to truststore
 keytool -import -trustcacerts -alias ca-cert \
-  -file ca-cert.pem -keystore truststore.jks \
+  -file ca-cert.pem \
+  -keystore truststore.jks \
   -storepass changeit -noprompt
 ```
 
-### Step 4: Generate Client Certificates (for each Charge Point)
+```yml
+# only relevant parts are shown
+server:  
+  ssl:
+    enabled: true
+    key-store-type: JKS
+    key-store: /opt/steve/certs/server-keystore.jks
+    key-store-password: changeit
+    trust-store-type: JKS
+    trust-store: /opt/steve/certs/truststore.jks
+    trust-store-password: changeit
+    enabled-protocols:
+      - TLSv1.2
+      - TLSv1.3
+    ciphers:
+    client-auth: need
 
-```bash
-# Generate client private key and CSR
-openssl genrsa -out client-cp001-key.pem 2048
-openssl req -new -key client-cp001-key.pem -out client-cp001.csr \
-  -subj "/CN=CP001/O=Example/C=US"
-
-# Sign client certificate with CA
-openssl x509 -req -in client-cp001.csr -CA ca-cert.pem -CAkey ca-key.pem \
-  -CAcreateserial -out client-cp001-cert.pem -days 365
-
-# Convert to PKCS12 for charge point
-openssl pkcs12 -export -in client-cp001-cert.pem -inkey client-cp001-key.pem \
-  -out client-cp001.p12 -name cp001 -passout pass:changeit
+steve:
+  ocpp:
+    security:
+      profile: 3
+      certificate-validity-years: 1
 ```
 
-### Step 5: Configure Properties
+### b) When running Steve behind proxy:
 
-```properties
-ocpp.security.profile=3
-ocpp.security.tls.enabled=true
+Configure the proxy to support server AND client certificates and terminate TLS.
 
-# Server certificate
-ocpp.security.tls.keystore.path=/opt/steve/certs/server-keystore.jks
-ocpp.security.tls.keystore.password=changeit
-ocpp.security.tls.keystore.type=JKS
+Configure the proxy to forward the client cert under some custom header (e.g. `X-Client-Cert`)
 
-# Truststore with CA certificate (to verify client certificates)
-ocpp.security.tls.truststore.path=/opt/steve/certs/truststore.jks
-ocpp.security.tls.truststore.password=changeit
-ocpp.security.tls.truststore.type=JKS
+Configure SteVe for the awareness of header by setting:
 
-# Require client certificates
-ocpp.security.tls.client.auth=true
-
-# TLS protocols
-ocpp.security.tls.protocols=TLSv1.2,TLSv1.3
-
-# Enable HTTPS
-https.enabled=true
-https.port=8443
-keystore.path=/opt/steve/certs/server-keystore.jks
-keystore.password=changeit
+```yml
+# only relevant parts are shown
+steve:
+  ocpp:
+    security:
+      client-cert-header-from-proxy: "X-Client-Cert"
 ```
 
-### Step 6: Install Client Certificates on Charge Points
+--
 
-1. Transfer `client-cp001.p12` to charge point CP001
-2. Configure charge point to use client certificate for mTLS
-3. Configure charge point with CA certificate to verify server
-4. Set WebSocket URL: `wss://steve.example.com:8443/steve/websocket/CentralSystemService/CP001`
+The station MUST be configured to use profile 3 in SteVe (see screenshots above).
 
----
+**WebSocket URL**: `wss://your-server:8080/steve/websocket/CentralSystemService/{chargePointId}`
 
-## Security Best Practices
-
-### Certificate Management
-
-1. **Use a proper CA**: For production, use certificates from a trusted CA (Let's Encrypt, DigiCert, etc.)
-2. **Certificate rotation**: Renew certificates before expiry
-3. **Revocation**: Implement CRL or OCSP for certificate revocation
-4. **Key length**: Use at least 2048-bit RSA keys or 256-bit ECC keys
-5. **Storage**: Protect private keys with strong passwords and secure storage
-
-### TLS Configuration
-
-1. **Protocol versions**: Use TLS 1.2 or higher, disable SSLv3 and TLS 1.0/1.1
-2. **Cipher suites**: Use strong ciphers (AES-GCM, ChaCha20-Poly1305)
-3. **Perfect Forward Secrecy**: Prefer ECDHE or DHE cipher suites
-4. **HSTS**: Enable HTTP Strict Transport Security
-
-### Recommended Cipher Suites
-
-```properties
-ocpp.security.tls.ciphers=\
-  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,\
-  TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,\
-  TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256,\
-  TLS_DHE_RSA_WITH_AES_256_GCM_SHA384,\
-  TLS_DHE_RSA_WITH_AES_128_GCM_SHA256
-```
-
----
-
-## Database Configuration
-
-The `charge_box` table includes security-related columns:
-
-```sql
--- Security profile for this charge point (0-3)
-ALTER TABLE charge_box ADD COLUMN security_profile INT DEFAULT 0;
-
--- Authorization key for Profile 1+ (optional)
-ALTER TABLE charge_box ADD COLUMN authorization_key VARCHAR(100);
-
--- CPO name (for certificate validation)
-ALTER TABLE charge_box ADD COLUMN cpo_name VARCHAR(255);
-
--- Certificate store max length
-ALTER TABLE charge_box ADD COLUMN certificate_store_max_length INT;
-
--- Additional root certificate check
-ALTER TABLE charge_box ADD COLUMN additional_root_certificate_check BOOLEAN DEFAULT FALSE;
-```
-
----
-
-## Troubleshooting
-
-### Connection Fails with "SSL Handshake Error"
-
-- **Check**: Certificate validity (not expired)
-- **Check**: Hostname matches CN in server certificate
-- **Check**: Charge point trusts the server certificate or CA
-
-### Client Certificate Not Accepted
-
-- **Check**: Client certificate signed by trusted CA in truststore
-- **Check**: Client certificate not expired
-- **Check**: `ocpp.security.tls.client.auth=true` is set
-
-### TLS Version Mismatch
-
-- **Check**: Both server and charge point support same TLS version
-- **Check**: `ocpp.security.tls.protocols` includes supported versions
-
-### Certificate Validation Fails
-
-- **Check**: CN in certificate matches charge point ID or hostname
-- **Check**: Certificate chain is complete
-- **Check**: CA certificate imported to truststore
+Charge points must trust the server certificate. Install the CA certificate or server certificate on charge points.
 
 ---
 
@@ -351,12 +272,3 @@ wscat -c "wss://steve.example.com:8443/steve/websocket/CentralSystemService/CP00
 wscat -c "wss://steve.example.com:8443/steve/websocket/CentralSystemService/CP001" \
   --cert client-cp001.p12 --passphrase changeit
 ```
-
----
-
-## References
-
-- [OCPP 1.6 Security Whitepaper Edition 3](https://openchargealliance.org/protocols/open-charge-point-protocol/)
-- [Java Keytool Documentation](https://docs.oracle.com/en/java/javase/17/docs/specs/man/keytool.html)
-- [OpenSSL Documentation](https://www.openssl.org/docs/)
-- [Spring Boot SSL Configuration](https://docs.spring.io/spring-boot/docs/current/reference/html/application-properties.html#application-properties.server)
