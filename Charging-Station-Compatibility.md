@@ -74,3 +74,19 @@ Charging station manufacturer, charging station model, charging station firmware
 | Vestel | EVC04 | v3.118.0 | 3.7.1 | OCPP 1.6j | working |
 | Hager | XEV601C | v9.0.1.0 / v1.0.0.0 | 3.6.0 | OCPP 1.6j | working |
 
+***
+
+# Enable security (wss)
+
+## Alfen - NG910/NG920
+
+For **Alfen NG910** and **NG920** charging stations manufactured **before 31-12-2024** (exact cutoff date to be confirmed), enabling WSS requires installing additional firmware to **add a root CA certificate** to the charger.
+
+Without this step, the charger will not trust the server certificate and the WSS connection will fail.
+
+If you are using **Let's Encrypt** as your Certificate Authority, you must install the following firmware file on the charger:
+[isrgrootx1-B 3.fwi](https://support.flexecharge.com/hc/en-dk/articles/17081553106844-Alfen).
+
+### References:
+- [Alfen Knowledge Base – Secure communication between charging station and back office](https://knowledge.alfen.com/space/IN/928710660/Implementing+a+basic+or+secure+communication+between+a+charging+station+and+the+back+office)
+- [Flexecharge Support – Alfen root certificate firmware](https://support.flexecharge.com/hc/en-dk/articles/17081553106844-Alfen)
