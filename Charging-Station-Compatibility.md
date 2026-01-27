@@ -87,6 +87,6 @@ Without this step, the charger will not trust the server certificate and the WSS
 If you are using **Let's Encrypt** as your Certificate Authority, you must install the following firmware file on the charger:
 [isrgrootx1-B 3.fwi](https://support.flexecharge.com/hc/en-dk/articles/17081553106844-Alfen).
 
-### References:
+**References:**
 - [Alfen Knowledge Base – Secure communication between charging station and back office](https://knowledge.alfen.com/space/IN/928710660/Implementing+a+basic+or+secure+communication+between+a+charging+station+and+the+back+office)
 - [Flexecharge Support – Alfen root certificate firmware](https://support.flexecharge.com/hc/en-dk/articles/17081553106844-Alfen)
