@@ -29,7 +29,7 @@ This document describes how to configure SteVe to support the three OCPP 1.6 sec
 
 ## General notes
 
-SteVe implements all aspects and operations of the security paper. 
+SteVe implements all aspects and operations of the security paper.
 The configuration of the station (i.e. which security profile a station is using) is the determining factor what kind of requirements and checks SteVe applies with regards to security profile decision.
 However, the way SteVe is configured will have an affect on the profile(s) that are supported, as well.
 
@@ -41,7 +41,9 @@ Security Profile menu lists all available options:
 
 <img width="484" height="99" alt="Screenshot 2025-11-20 at 13 16 45" src="https://github.com/user-attachments/assets/98c8e93f-8be3-451e-96fb-505c058844d2" />
 
-As default, all existing stations are migrated to use the profile 0. A password MUST be set for profiles 1 and 2. 
+As default, all existing stations are migrated to use the profile 0. A password MUST be set for profiles 1 and 2.
+
+The security profile is a per-station database setting. It is not configured through a global application property.
 
 If you want to support profiles 2 and 3, one major operational decision relies on whether you are running SteVe standalone or behind a proxy:
 
@@ -53,7 +55,7 @@ The following two configuration groups are introduced or extended. You need to c
 ### 1. Spring Boot Server SSL config
 
 ```yml
-server:  
+server:
   ssl:
     enabled: ${https.enabled}
     key-store-type:
@@ -72,7 +74,7 @@ server:
 
 If you want to support profiles 2 and 3 and are not running SteVe behind a proxy or load balancer, these must be set. Essentially, these will give the application the capability to deal with certificates. `key-store`-prefixed parameters are necessary for profile 2 (i.e. the server certificates). `trust-store`-prefixed parameters are necessary for profile 3, additionally (i.e. client certificates).
 
-If you are running SteVe behind a proxy or load balancer, the proxy or load balancer MUST be configured accordingly. The configuration above is not necessarily needed for profiles 2 and 3, but `key-store`-prefixed parameters are still necessary if you want to be able to create and sign certificates locally (related to `SignCertificate.req`).
+If you are running SteVe behind a proxy or load balancer, the proxy or load balancer MUST be configured accordingly. The configuration above is not necessarily needed for profiles 2 and 3.
 
 ### 2. SteVe config
 
@@ -80,21 +82,30 @@ If you are running SteVe behind a proxy or load balancer, the proxy or load bala
 steve:
   ocpp:
     # OCPP 1.6 Security Profiles Configuration
-    # Other settings will be taken from server.ssl
     security:
-      # Profile 0: No HTTP basic authentication, no TLS
-      # Profile 1: HTTP basic authentication, no TLS
-      # Profile 2: HTTP basic authentication, TLS with server-side certificate
-      # Profile 3: TLS with client-side certificate, TLS with server-side certificate -> mutual TLS (mTLS)
-      profile: 0
-      certificate-validity-years: 1
       # See de.rwth.idsg.steve.service.CertificateValidator for documentation
       client-cert-header-from-proxy:
+
+      # See de.rwth.idsg.steve.service.CertificateSigningServiceLocal for documentation
+      csr-signing:
+        provider:
+        provider-local:
+          certificate-validity-years: 1
+          ca-certificate-pem:
+          ca-key-pem:
+          ca-chain-pem:
+          signature-algorithm-policy: auto
 ```
 
-- `profile`: This is actually not doing much other than being a criterion whether to enable certificate signing (see `CertificateSigningServiceLocal`, related to `SignCertificate.req`). It will be enabled for profiles 2 and 3. 
-- `certificate-validity-years`: If `CertificateSigningServiceLocal` is enabled (see previous point), this parameter defines the validity time period when creating new certificates.
 - `client-cert-header-from-proxy`: If you want to support profile 3 (mTLS) and run the app in a setup with reverse proxy (or other components in front of the communication chain) where you terminate TLS, these components need proper and complete configuration regarding mTLS. They MUST validate all aspects of the client cert. Moreover, they MUST be configured to forward the client cert as header to us, because we need to check 2 extra attributes: O (organizationName) of the cert subject has to match CpoName config of the station. CN (commonName) of the cert subject field has to match the serial number of the station. This parameter defines the custom header under which the cert will be forwarded to us from a reverse proxy or load balancer.
+- `csr-signing.provider`: Set to `local` to enable local handling of `SignCertificate.req`. If unset, the certificate signing service is disabled.
+- `certificate-validity-years`: Required for `provider: local`. Defines the validity time period when creating new charge point certificates. The resulting validity is capped by the CA certificate validity.
+- `ca-certificate-pem`: PEM file containing the CA certificate used to sign charge point CSRs.
+- `ca-key-pem`: PEM file containing the private key matching `ca-certificate-pem`.
+- `ca-chain-pem`: Optional PEM bundle sent as issuer chain. If set, the order must be signing CA certificate -> intermediate CA(s) -> root CA. If omitted, only `ca-certificate-pem` is sent as issuer chain.
+- `signature-algorithm-policy`: Controls RSA CA signing. `auto` and `rsa-pss` use RSA-PSS (`SHA256withRSAandMGF1`); `rsa-pkcs1` uses PKCS#1 v1.5 (`SHA256WithRSA`). EC CA keys use ECDSA (`SHA256withECDSA`).
+
+The local CSR signing service can use either an RSA CA or an EC/ECDSA CA, depending on the configured PEM certificate and key. The current configuration supports one CA issuer at a time.
 
 
 ## Profile 0: Unsecured Transport, no Auth
@@ -106,7 +117,7 @@ No config YML changes necessary, if all stations will be using this.
 
 ## Profile 1: Unsecured Transport with Basic Authentication
 
-No config YML changes necessary. 
+No config YML changes necessary.
 
 The station MUST be configured to use profile 1 in SteVe (see screenshots above) with an auth password in database.
 
@@ -121,7 +132,7 @@ The WebSocket connection request MUST have the following header:
 
 One of the both:
 
-### a) When running Steve standalone: 
+### a) When running Steve standalone:
 
 ```bash
 # Create server keystore with self-signed certificate (for testing)
@@ -137,7 +148,7 @@ keytool -genkeypair -alias steve-server \
 
 ```yml
 # only relevant parts are shown
-server:  
+server:
   ssl:
     enabled: true
     key-store-type: JKS
@@ -146,12 +157,6 @@ server:
     enabled-protocols:
       - TLSv1.2
       - TLSv1.3
-
-steve:
-  ocpp:
-    security:
-      profile: 2
-      certificate-validity-years: 1
 ```
 
 ### b) When running Steve behind proxy:
@@ -175,7 +180,7 @@ Charge points must trust the server certificate. Install the CA certificate or s
 
 One of the both:
 
-### a) When running Steve standalone: 
+### a) When running Steve standalone:
 
 ```bash
 # Create server keystore with self-signed certificate (for testing)
@@ -197,7 +202,7 @@ keytool -import -trustcacerts -alias ca-cert \
 
 ```yml
 # only relevant parts are shown
-server:  
+server:
   ssl:
     enabled: true
     key-store-type: JKS
@@ -211,12 +216,6 @@ server:
       - TLSv1.3
     ciphers:
     client-auth: need
-
-steve:
-  ocpp:
-    security:
-      profile: 3
-      certificate-validity-years: 1
 ```
 
 ### b) When running Steve behind proxy:
@@ -242,6 +241,52 @@ The station MUST be configured to use profile 3 in SteVe (see screenshots above)
 **WebSocket URL**: `wss://your-server:8080/steve/websocket/CentralSystemService/{chargePointId}`
 
 Charge points must trust the server certificate. Install the CA certificate or server certificate on charge points.
+
+
+## Local CSR signing for SignCertificate.req
+
+Local CSR signing is configured independently from `server.ssl`. This means SteVe can run behind a TLS proxy and still use local PEM CA material to process `SignCertificate.req`.
+
+```yml
+# only relevant parts are shown
+steve:
+  ocpp:
+    security:
+      csr-signing:
+        provider: local
+        provider-local:
+          certificate-validity-years: 1
+          ca-certificate-pem: /opt/steve/certs/csr-signing-ca-cert.pem
+          ca-key-pem: /opt/steve/certs/csr-signing-ca-key.pem
+          ca-chain-pem: /opt/steve/certs/csr-signing-ca-chain.pem
+          signature-algorithm-policy: auto
+```
+
+The local signer validates the CSR signature, checks the charge point certificate subject against the station registration, enforces RSA >= 2048 bit and EC >= 224 bit CSR keys, issues a client-auth certificate, stores it, and sends `CertificateSigned.req` to the station.
+
+The CSR public key type and the CA key type do not need to match. An EC CSR can be signed by an RSA CA, and an RSA CSR can be signed by an EC CA. The issued certificate contains the public key from the CSR. The configured CA key determines the certificate signature algorithm.
+
+For quick test CA generation:
+
+```bash
+# RSA CA
+openssl req -x509 -newkey rsa:2048 -sha256 -days 3650 -nodes \
+  -keyout csr-signing-ca-key.pem \
+  -out csr-signing-ca-cert.pem \
+  -subj "/CN=SteVe CSR Signing CA/O=SteVe/OU=OCPP/C=DE" \
+  -addext "basicConstraints=critical,CA:TRUE" \
+  -addext "keyUsage=critical,keyCertSign,cRLSign,digitalSignature"
+
+# EC CA
+openssl ecparam -name prime256v1 -genkey -noout -out csr-signing-ec-ca-key.pem
+
+openssl req -x509 -new -sha256 -days 3650 \
+  -key csr-signing-ec-ca-key.pem \
+  -out csr-signing-ec-ca-cert.pem \
+  -subj "/CN=SteVe EC CSR Signing CA/O=SteVe/OU=OCPP/C=DE" \
+  -addext "basicConstraints=critical,CA:TRUE" \
+  -addext "keyUsage=critical,keyCertSign,cRLSign,digitalSignature"
+```
 
 ---
 
