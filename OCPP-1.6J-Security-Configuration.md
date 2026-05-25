@@ -91,21 +91,25 @@ steve:
         provider:
         provider-local:
           certificate-validity-years: 1
-          ca-certificate-pem:
-          ca-key-pem:
-          ca-chain-pem:
-          signature-algorithm-policy: auto
+          rsa:
+            ca-certificate-pem:
+            ca-key-pem:
+            ca-chain-pem:
+          ecdsa:
+            ca-certificate-pem:
+            ca-key-pem:
+            ca-chain-pem:
 ```
 
 - `client-cert-header-from-proxy`: If you want to support profile 3 (mTLS) and run the app in a setup with reverse proxy (or other components in front of the communication chain) where you terminate TLS, these components need proper and complete configuration regarding mTLS. They MUST validate all aspects of the client cert. Moreover, they MUST be configured to forward the client cert as header to us, because we need to check 2 extra attributes: O (organizationName) of the cert subject has to match CpoName config of the station. CN (commonName) of the cert subject field has to match the serial number of the station. This parameter defines the custom header under which the cert will be forwarded to us from a reverse proxy or load balancer.
 - `csr-signing.provider`: Set to `local` to enable local handling of `SignCertificate.req`. If unset, the certificate signing service is disabled.
 - `certificate-validity-years`: Required for `provider: local`. Defines the validity time period when creating new charge point certificates. The resulting validity is capped by the CA certificate validity.
-- `ca-certificate-pem`: PEM file containing the CA certificate used to sign charge point CSRs.
-- `ca-key-pem`: PEM file containing the private key matching `ca-certificate-pem`.
-- `ca-chain-pem`: Optional PEM bundle sent as issuer chain. If set, the order must be signing CA certificate -> intermediate CA(s) -> root CA. If omitted, only `ca-certificate-pem` is sent as issuer chain.
-- `signature-algorithm-policy`: Controls RSA CA signing. `auto` and `rsa-pss` use RSA-PSS (`SHA256withRSAandMGF1`); `rsa-pkcs1` uses PKCS#1 v1.5 (`SHA256WithRSA`). EC CA keys use ECDSA (`SHA256withECDSA`).
+- `rsa` / `ecdsa`: Concrete issuer sections for making RSA and ECDSA signing CA material available. At least one issuer must be configured.
+- `rsa.ca-certificate-pem` / `ecdsa.ca-certificate-pem`: PEM file containing the CA certificate used by this issuer.
+- `rsa.ca-key-pem` / `ecdsa.ca-key-pem`: PEM file containing the private key matching this issuer certificate.
+- `rsa.ca-chain-pem` / `ecdsa.ca-chain-pem`: Optional PEM bundle sent as issuer chain. If set, the order must be signing CA certificate -> intermediate CA(s) -> root CA. If omitted, only this issuer's `ca-certificate-pem` is sent as issuer chain.
 
-The local CSR signing service can use either an RSA CA or an EC/ECDSA CA, depending on the configured PEM certificate and key. The current configuration supports one CA issuer at a time.
+The local CSR signing service can use either an RSA CA or an EC/ECDSA CA. Configure one issuer for simple deployments, or configure multiple issuers when both key types must be available concurrently. If multiple issuers are configured, **_the current default selection chooses the issuer with the same key family as the CSR public key_**. This selection point is intentionally centralized in `CertificateSigningServiceLocal#selectIssuer` so deployments can replace it with station-capability based policy.
 
 
 ## Profile 0: Unsecured Transport, no Auth
@@ -256,34 +260,36 @@ steve:
         provider: local
         provider-local:
           certificate-validity-years: 1
-          ca-certificate-pem: /opt/steve/certs/csr-signing-ca-cert.pem
-          ca-key-pem: /opt/steve/certs/csr-signing-ca-key.pem
-          ca-chain-pem: /opt/steve/certs/csr-signing-ca-chain.pem
-          signature-algorithm-policy: auto
+          rsa:
+            ca-certificate-pem: /opt/steve/certs/csr-signing-rsa-ca-cert.pem
+            ca-key-pem: /opt/steve/certs/csr-signing-rsa-ca-key.pem
+            ca-chain-pem: /opt/steve/certs/csr-signing-rsa-ca-chain.pem
+          ecdsa:
+            ca-certificate-pem: /opt/steve/certs/csr-signing-ecdsa-ca-cert.pem
+            ca-key-pem: /opt/steve/certs/csr-signing-ecdsa-ca-key.pem
+            ca-chain-pem: /opt/steve/certs/csr-signing-ecdsa-ca-chain.pem
 ```
 
 The local signer validates the CSR signature, checks the charge point certificate subject against the station registration, enforces RSA >= 2048 bit and EC >= 224 bit CSR keys, issues a client-auth certificate, stores it, and sends `CertificateSigned.req` to the station.
 
-The CSR public key type and the CA key type do not need to match. An EC CSR can be signed by an RSA CA, and an RSA CSR can be signed by an EC CA. The issued certificate contains the public key from the CSR. The configured CA key determines the certificate signature algorithm.
+The issued certificate contains the public key from the CSR. The configured CA key determines the certificate signature algorithm: RSA CAs use RSA-PSS (`SHA256withRSAandMGF1`) and EC CAs use ECDSA (`SHA256withECDSA`). This follows the OCPP 1.6 security whitepaper recommendation that certificate authority signing should use RSA-PSS or ECDSA.
 
 For quick test CA generation:
 
 ```bash
 # RSA CA
 openssl req -x509 -newkey rsa:2048 -sha256 -days 3650 -nodes \
-  -keyout csr-signing-ca-key.pem \
-  -out csr-signing-ca-cert.pem \
+  -keyout csr-signing-rsa-ca-key.pem \
+  -out csr-signing-rsa-ca-cert.pem \
   -subj "/CN=SteVe CSR Signing CA/O=SteVe/OU=OCPP/C=DE" \
   -addext "basicConstraints=critical,CA:TRUE" \
   -addext "keyUsage=critical,keyCertSign,cRLSign,digitalSignature"
 
-# EC CA
-openssl ecparam -name prime256v1 -genkey -noout -out csr-signing-ec-ca-key.pem
-
-openssl req -x509 -new -sha256 -days 3650 \
-  -key csr-signing-ec-ca-key.pem \
-  -out csr-signing-ec-ca-cert.pem \
-  -subj "/CN=SteVe EC CSR Signing CA/O=SteVe/OU=OCPP/C=DE" \
+# ECDSA CA
+openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -sha256 -days 3650 -nodes \
+  -keyout csr-signing-ecdsa-ca-key.pem \
+  -out csr-signing-ecdsa-ca-cert.pem \
+  -subj "/CN=SteVe ECDSA CSR Signing CA/O=SteVe/OU=OCPP/C=DE" \
   -addext "basicConstraints=critical,CA:TRUE" \
   -addext "keyUsage=critical,keyCertSign,cRLSign,digitalSignature"
 ```
