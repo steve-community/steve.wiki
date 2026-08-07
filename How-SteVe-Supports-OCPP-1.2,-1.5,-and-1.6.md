@@ -1,5 +1,3 @@
-# How SteVe Supports OCPP 1.2, 1.5, and 1.6
-
 Supporting several generations of a protocol in one server is rarely as simple as accepting a version number. Each generation has its own message types, capabilities, namespaces, serialization details, and transport behavior. Implementing every version as a separate application would avoid some branching, but it would also duplicate most of the business logic and make the versions drift apart over time.
 
 SteVe takes a different approach. It keeps OCPP 1.2, 1.5, and 1.6 separate at the protocol boundary, then brings them together behind _version adapters_. The result is one CSMS that can communicate with multiple generations of charging stations over both SOAP and JSON-over-WebSocket without maintaining three independent backends.
