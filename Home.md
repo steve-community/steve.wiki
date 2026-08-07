@@ -1,1 +1,7 @@
-Welcome to the steve wiki!
+* [Charging Station Compatibility](https://github.com/steve-community/steve/wiki/Charging-Station-Compatibility)
+* [Configuration](https://github.com/steve-community/steve/wiki/Configuration)
+* [How to create a SteVe Server using AWS Lightsail (free tier)](https://github.com/steve-community/steve/wiki/Create-SteVe-Instance-in-AWS-Lightsail)
+* [FAQ](https://github.com/steve-community/steve/wiki/FAQ)
+* [OCPP 1.6J Security Configuration](https://github.com/steve-community/steve/wiki/OCPP-1.6J-Security-Configuration)
+* [Prepare Ubuntu VM for SteVe](https://github.com/steve-community/steve/wiki/Prepare-Ubuntu-VM-for-SteVe)
+
