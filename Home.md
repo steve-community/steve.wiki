@@ -8,6 +8,6 @@
 * [Incoming OCPP message validation](https://github.com/steve-community/steve/wiki/Incoming-OCPP-message-validation)
 * [OCPP 1.6J Security Configuration](https://github.com/steve-community/steve/wiki/OCPP-1.6J-Security-Configuration)
 
-### Hands-on Tutorials
+### Deployment and Hosting Guides
 * [How to create a SteVe Server using AWS Lightsail (free tier)](https://github.com/steve-community/steve/wiki/Create-SteVe-Instance-in-AWS-Lightsail)
 * [Prepare Ubuntu VM for SteVe](https://github.com/steve-community/steve/wiki/Prepare-Ubuntu-VM-for-SteVe)
