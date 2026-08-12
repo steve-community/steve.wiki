@@ -1,8 +1,8 @@
 SteVe performs two types of validation on incoming OCPP messages:
 
-1. **OCPP protocol validation** checks requirements defined directly by the OCPP specification, such as required fields, string lengths, and valid data types. A violation immediately stops processing, and SteVe sends a generic OCPP error response.
+1. **OCPP protocol validation** checks requirements defined directly by the OCPP specification, such as required fields, string lengths, and valid data types. A violation immediately stops processing, and SteVe sends a generic OCPP error response. We started doing these validations since version [3.11.0](https://github.com/steve-community/steve/releases/tag/steve-3.11.0).
 
-2. **Business and semantic validation** checks whether a technically valid message is logically consistent and safe to process. This is the subject of this page.
+2. **Business and semantic validation** checks whether a technically valid message is logically consistent and safe to process. This is the subject of this page. We started doing these validations since version [3.12.0](https://github.com/steve-community/steve/releases/tag/steve-3.12.0).
 
 ---
 
