@@ -1,4 +1,12 @@
-This document describes how to configure SteVe to support the three OCPP 1.6 security profiles defined in the OCPP 1.6 Security Whitepaper Edition 3.
+SteVe has a complete implementation of [OCPP 1.6 Security Whitepaper Edition 3](https://openchargealliance.org/wp-content/uploads/2023/11/OCPP-1.6-security-whitepaper-edition-3-2.zip), providing:
+
+* **Security Profiles 0-3**: Unsecured, Basic Auth, Basic Auth with server TLS, and Mutual TLS (mTLS)
+* **Certificate Management**: Certificate signing, installation, and deletion
+* **Security Events**: Real-time security event logging and monitoring
+* **Signed Firmware Updates**: Cryptographically signed firmware updates with certificate validation
+* **Diagnostic Logs**: Secure log retrieval with configurable time ranges
+
+This document describes how to configure SteVe to support the three OCPP 1.6 security profiles defined in the whitepaper.
 
 ## Security Profile Overview
 
