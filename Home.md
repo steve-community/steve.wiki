@@ -1,6 +1,7 @@
 ### General
 * [Charging Station Compatibility](https://github.com/steve-community/steve/wiki/Charging-Station-Compatibility)
 * [Configuration](https://github.com/steve-community/steve/wiki/Configuration)
+* [Signed Meter Values: Eichrecht and OCMF support](https://github.com/steve-community/steve/wiki/Signed-Meter-Values:-Eichrecht-and-OCMF-support)
 * [FAQ](https://github.com/steve-community/steve/wiki/FAQ)
 
 ### In-depth
