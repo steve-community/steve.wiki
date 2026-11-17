@@ -76,6 +76,7 @@ Charging station manufacturer, charging station model, charging station firmware
 | Vestel | EVC04 | v3.118.0 | 3.7.1 | OCPP 1.6j | working |
 | Hager | XEV601C | v9.0.1.0 / v1.0.0.0 | 3.6.0 | OCPP 1.6j | working |
 | Masterplug / Luceco | EVCM3T7 | RD0042-AC07-V1.22 | 3.15.0 | OCPP 1.6j | Working (partially tested) |
+| Ratio| Solar| 5.1.2 | 3.16.0 | OCPP 1.6j | working |
 
 ***
 
